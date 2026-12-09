@@ -16,7 +16,7 @@
 | Фреймворк | `next` (App Router), `react`, TypeScript в strict-режиме |
 | Стили и UI | `tailwindcss`, shadcn/ui (Radix), `lucide-react`, `next-themes` |
 | Мультиязычность | `next-intl` |
-| Данные | `@tanstack/react-query`; Kubb: `@kubb/cli`, `plugin-oas`, `plugin-ts`, `plugin-client`, `plugin-react-query`, `plugin-zod` |
+| Данные | `@tanstack/react-query`; Kubb 5: `kubb`, `@kubb/adapter-oas`, `plugin-ts`, `plugin-client`, `plugin-react-query`, `plugin-zod` |
 | Формы | `react-hook-form`, `@hookform/resolvers`, `zod` |
 | Таблицы | `@tanstack/react-table` |
 | Markdown | `unified`, `remark-parse`, `remark-gfm`, `remark-directive`, `remark-rehype`, `rehype-sanitize`, `rehype-slug`, `@shikijs/rehype`, `hast-util-to-jsx-runtime` |
@@ -97,7 +97,7 @@ edu-web/
 **Единый клиент.** `src/lib/api/client.ts` — это клиент, которым пользуется весь код Kubb.
 
 - **В браузере** запросы идут на относительный `/api` с `credentials: 'include'`. В dev-режиме rewrites Next.js проксируют `/api/*` на `localhost:3000`, поэтому сайт и API всегда на одном origin.
-- **На сервере** базовый адрес — `API_INTERNAL_URL`. Кука `sid` берётся через `cookies()` из `next/headers` и пробрасывается в запрос. Для кешируемых страниц используется режим без куки.
+- **На сервере** базовый адрес — `API_INTERNAL_URL`. Кука сессии пробрасывается явно: серверная страница добавляет к вызову `...(await withSession())` из `src/lib/api/server.ts` — он читает `sid` через `cookies()` и передаёт её полем `sessionCookie`, а клиент ставит заголовок `Cookie` (сам `client.ts` общий с браузером и не может импортировать `next/headers`). Кешируемые страницы передают `...publicFetch` (без куки, `revalidate: 60`).
 - **Ошибки.** Ответ с ошибкой превращается в `ApiError { status, code, details? }`.
 
 **Правила:**

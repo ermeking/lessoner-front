@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/shared/ui/theme-provider";
 import { Header } from "@/shared/layout/header";
 import { Footer } from "@/shared/layout/footer";
+import { QueryProvider } from "@/lib/api/query-provider";
 import "../globals.css";
 
 const notoSans = Noto_Sans({
@@ -66,9 +67,11 @@ export default async function LocaleLayout({ children, params }: Props) {
             enableSystem
             disableTransitionOnChange
           >
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
+            <QueryProvider>
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </QueryProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
