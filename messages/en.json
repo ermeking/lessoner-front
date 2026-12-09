@@ -15,5 +15,15 @@
   "seo": {
     "defaultTitle": "A textbook for learning programming",
     "defaultDescription": "An accessible, text-based platform for learning programming with practice and automated code checks."
+  },
+  "markdown": {
+    "copyCode": "Copy code",
+    "copied": "Copied",
+    "headingLink": "Link to this section",
+    "callout": {
+      "note": "Note",
+      "tip": "Tip",
+      "warning": "Warning"
+    }
   }
 }
