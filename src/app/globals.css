@@ -128,3 +128,66 @@
     @apply font-sans;
   }
 }
+/* Content typography for lib/markdown (lessons, statements, course descriptions).
+   Phone first: 16px text; up to 17px on wider screens; lines stay readable at ~70ch. */
+@layer components {
+  .prose-content {
+    @apply max-w-[70ch] text-base leading-7 md:text-[17px] md:leading-8;
+  }
+  .prose-content > * + * {
+    @apply mt-4;
+  }
+  .prose-content h2 {
+    @apply mt-10 mb-3 text-2xl font-semibold tracking-tight;
+  }
+  .prose-content h3 {
+    @apply mt-8 mb-2 text-xl font-semibold;
+  }
+  .prose-content a {
+    @apply font-medium text-primary underline underline-offset-4;
+  }
+  .prose-content ul {
+    @apply list-disc pl-6;
+  }
+  .prose-content ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-content li + li {
+    @apply mt-1;
+  }
+  .prose-content blockquote {
+    @apply border-l-2 border-border pl-4 text-muted-foreground italic;
+  }
+  .prose-content :not(pre) > code {
+    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em];
+  }
+  .prose-content pre code {
+    @apply font-mono;
+  }
+  .prose-content table {
+    @apply w-full border-collapse text-sm;
+  }
+  .prose-content th,
+  .prose-content td {
+    /* Columns keep a readable width on phones; the wrapper scrolls instead. */
+    @apply min-w-36 border border-border px-3 py-2 text-left align-top;
+  }
+  .prose-content th {
+    @apply bg-muted font-semibold;
+  }
+  .prose-content hr {
+    @apply my-8 border-border;
+  }
+}
+
+/* Shiki dual themes: colors come as CSS variables, picked by the active theme. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
