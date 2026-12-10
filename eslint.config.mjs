@@ -7,6 +7,24 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   prettierConfig,
+  {
+    // Rule 5 of CLAUDE.md: no text in JSX, every string goes through next-intl. Only text between
+    // tags is checked (class names and other attributes are strings by nature); a lone full stop
+    // after a translated phrase is allowed. The dev pages are a scratch area for developers.
+    files: ["src/**/*.tsx"],
+    ignores: [
+      "src/gen/**",
+      "src/app/[[]locale]/dev/**",
+      "src/features/dev/**",
+      "**/*.test.tsx",
+    ],
+    rules: {
+      "react/jsx-no-literals": [
+        "error",
+        { noStrings: false, allowedStrings: ["."] },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

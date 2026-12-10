@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { catalogGetSitemap } from "@/gen/clients";
+import { STATIC_PAGES } from "@/features/static-pages/pages";
 import { locales, type AppLocale } from "@/i18n/routing";
 import { buildAlternates, getSiteUrl } from "@/shared/lib/seo";
 
@@ -15,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     "/",
     "/tracks",
+    ...STATIC_PAGES.map((slug) => `/${slug}`),
     ...data.tracks.map((slug) => `/tracks/${slug}`),
     ...data.courses.flatMap((course) => [
       `/courses/${course.slug}`,
