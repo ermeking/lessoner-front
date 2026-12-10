@@ -1,7 +1,12 @@
 {
   "common": {
     "tagline": "A platform for learning programming",
-    "footerCopyright": "© {year}"
+    "footerCopyright": "© {year}",
+    "translationPending": "Translation in progress",
+    "translationPendingHint": "The Russian text is shown for now.",
+    "minutes": "{minutes} min",
+    "retry": "Try again",
+    "backHome": "Back to home"
   },
   "nav": {
     "home": "Home",
@@ -10,11 +15,14 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "themeSystem": "System",
-    "changeLanguage": "Change language"
+    "changeLanguage": "Change language",
+    "catalog": "Catalog"
   },
   "seo": {
     "defaultTitle": "A textbook for learning programming",
-    "defaultDescription": "An accessible, text-based platform for learning programming with practice and automated code checks."
+    "defaultDescription": "An accessible, text-based platform for learning programming with practice and automated code checks.",
+    "catalogTitle": "Track catalog",
+    "catalogDescription": "Programming tracks and courses: from zero to middle level."
   },
   "markdown": {
     "copyCode": "Copy code",
@@ -25,5 +33,62 @@
       "tip": "Tip",
       "warning": "Warning"
     }
+  },
+  "home": {
+    "heroTitle": "A programming textbook — from zero to middle",
+    "heroSubtitle": "Short texts instead of long videos, exercises with automatic checking and a clear learning path.",
+    "startFree": "Start for free",
+    "tracksTitle": "Tracks",
+    "howTitle": "How learning works",
+    "stepReadTitle": "Reading",
+    "stepReadText": "Lessons are written like a textbook: short, in order, with code examples.",
+    "stepPracticeTitle": "Practice",
+    "stepPracticeText": "Every lesson has exercises. Code is checked right in the browser, and three hints help you get unstuck.",
+    "stepProgressTitle": "Progress",
+    "stepProgressText": "Progress is saved in your account, so you always see where you stopped.",
+    "pricingTitle": "How much it costs",
+    "pricingText": "Basic courses are free, the rest cost 100 som per course. You pay once: access is forever, including future updates of the course."
+  },
+  "catalog": {
+    "tracksTitle": "Tracks",
+    "tracksEmpty": "Tracks will appear soon.",
+    "coursesEmpty": "This track has no courses yet.",
+    "level": {
+      "JUNIOR": "Junior",
+      "MIDDLE": "Middle",
+      "SENIOR": "Senior"
+    },
+    "free": "Free",
+    "price": "{price, number} som",
+    "lessonsCount": "{count, plural, one {# lesson} other {# lessons}}",
+    "courseProgram": "Course program",
+    "startCourse": "Start",
+    "continueCourse": "Continue",
+    "comingSoon": "On sale soon",
+    "readPreview": "Read a free lesson",
+    "previewBadge": "Free lesson"
+  },
+  "lesson": {
+    "breadcrumbs": "Breadcrumbs",
+    "outlineTitle": "Course contents",
+    "outlineClose": "Close",
+    "navLabel": "Lesson navigation",
+    "prev": "Previous lesson",
+    "next": "Next lesson",
+    "exercisesTitle": "Exercises",
+    "exercisesSoon": "Interactive exercises are coming soon. For now, the lesson can be read.",
+    "purchaseTitle": "This lesson is available after purchase",
+    "purchaseText": "This lesson is part of the paid course “{course}”. Payment will be available later.",
+    "purchaseBack": "Back to the course program",
+    "state": {
+      "COMPLETED": "Lesson completed",
+      "AVAILABLE": "Lesson available",
+      "LOCKED": "Complete the previous lesson first",
+      "NO_ACCESS": "Available after purchase"
+    }
+  },
+  "errors": {
+    "NOT_FOUND": "Page not found",
+    "INTERNAL_ERROR": "Something went wrong. Please try again."
   }
 }

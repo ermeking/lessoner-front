@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/shared/ui/theme-provider";
 import { Header } from "@/shared/layout/header";
 import { Footer } from "@/shared/layout/footer";
 import { QueryProvider } from "@/lib/api/query-provider";
+import { getSiteUrl } from "@/shared/lib/seo";
 import "../globals.css";
 
 const notoSans = Noto_Sans({
@@ -29,13 +30,12 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo" });
 
   return {
+    metadataBase: getSiteUrl(),
     title: {
       default: t("defaultTitle"),
       template: `%s — ${t("defaultTitle")}`,
@@ -59,7 +59,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       className={`${notoSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      <body className="bg-background text-foreground flex min-h-full flex-col">
         <NextIntlClientProvider locale={locale}>
           <ThemeProvider
             attribute="class"

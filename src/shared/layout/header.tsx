@@ -1,4 +1,4 @@
-import { GraduationCap } from "lucide-react";
+import { BookOpen, GraduationCap } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/shared/ui/button";
@@ -9,16 +9,25 @@ export async function Header() {
   const t = await getTranslations("nav");
 
   return (
-    <header className="border-b border-border">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
+    <header className="border-border border-b">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-1 px-4 sm:gap-4">
         <Link
           href="/"
           aria-label={t("home")}
-          className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-foreground"
+          className="text-foreground flex min-h-11 min-w-11 items-center justify-center rounded-md"
         >
           <GraduationCap className="size-6" />
         </Link>
-        <div className="flex-1" />
+        <nav aria-label={t("catalog")} className="flex-1">
+          <Link
+            href="/tracks"
+            aria-label={t("catalog")}
+            className="text-muted-foreground hover:bg-muted hover:text-foreground flex min-h-11 w-fit items-center gap-2 rounded-md px-2 text-sm font-medium transition-colors sm:px-3"
+          >
+            <BookOpen className="size-5 sm:size-4" aria-hidden />
+            <span className="hidden sm:inline">{t("catalog")}</span>
+          </Link>
+        </nav>
         <div className="flex items-center gap-1">
           <LocaleSwitcher />
           <ThemeToggle />
