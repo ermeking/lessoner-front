@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Button } from "@/shared/ui/button";
-import { runAllChecks, type CheckResult } from "./checks";
+import { runAllChecks, type CheckResult } from "./self-check";
 
-// WEB-07 dev page body. Open it in each browser/device and press the button.
-export function SpikeClient() {
+// Part of the dev page. Open it in each browser/device and press the button.
+export function SelfCheckClient() {
   const [results, setResults] = useState<CheckResult[]>([]);
   const [running, setRunning] = useState(false);
   const [report, setReport] = useState("");
@@ -56,7 +56,7 @@ export function SpikeClient() {
             className="border-border rounded-md border p-3 text-sm"
           >
             <p className="font-medium">
-              {r.ok ? "PASS" : "FAIL"} · {r.title}
+              {`${r.ok ? "PASS" : "FAIL"} · ${r.title}`}
             </p>
             <pre className="text-muted-foreground mt-1 break-words whitespace-pre-wrap">
               {r.detail}

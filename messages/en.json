@@ -16,13 +16,32 @@
     "themeDark": "Dark",
     "themeSystem": "System",
     "changeLanguage": "Change language",
-    "catalog": "Catalog"
+    "catalog": "Catalog",
+    "footerLabel": "Information"
   },
   "seo": {
     "defaultTitle": "A textbook for learning programming",
     "defaultDescription": "An accessible, text-based platform for learning programming with practice and automated code checks.",
     "catalogTitle": "Track catalog",
     "catalogDescription": "Programming tracks and courses: from zero to middle level."
+  },
+  "pages": {
+    "about": {
+      "title": "About",
+      "description": "What this platform is, how learning works, how much it costs and which languages the site supports."
+    },
+    "faq": {
+      "title": "FAQ",
+      "description": "Answers to common questions: payment, account, code checking, the order of exercises and languages."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "description": "Terms of using the platform."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How the platform handles user data."
+    }
   },
   "markdown": {
     "copyCode": "Copy code",
