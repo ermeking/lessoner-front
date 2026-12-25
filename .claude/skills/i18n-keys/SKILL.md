@@ -9,7 +9,7 @@ description: "Добавление и изменение текстов инте
 
 ## Шаг 1. Выбери пространство имён и ключ
 
-Пространства имён: `common`, `nav`, `home`, `auth`, `catalog`, `lesson`, `exercise`, `runner`, `dashboard`, `profile`, `reports`, `admin`, `errors`, `seo`.
+Пространства имён: `common`, `nav`, `home`, `auth`, `catalog`, `lesson`, `exercise`, `runner`, `dashboard`, `profile`, `reports`, `admin`, `errors`, `seo`, `pages`.
 
 Ключ в camelCase описывает смысл: `exercise.showSolution`, `lesson.translationPending`, `catalog.lessonsCount`. Перед созданием поищи — возможно, подходящий ключ уже есть в `common` («Сохранить», «Отмена», «Назад»).
 
