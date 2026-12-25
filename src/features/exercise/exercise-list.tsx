@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { TranslationPending } from "@/features/catalog/translation-pending";
 import type { CourseDetailDto, LessonDetailDto } from "@/gen/types";
+import { ReportProblem } from "@/features/reports/report-problem";
 import { Markdown } from "@/lib/markdown";
 import { pickBlockingLesson } from "./blocking-lesson";
 import { CompleteLesson } from "./complete-lesson";
@@ -66,6 +67,9 @@ export async function ExerciseList({
               // Only a signed-in visitor has a lesson state (docs/DOMAIN-SHARED.md, section 5.4).
               isGuest={lesson.state === null}
             />
+            {lesson.state !== null && (
+              <ReportProblem lessonId={lesson.id} exerciseId={exercise.id} />
+            )}
           </article>
         ))}
       </div>
