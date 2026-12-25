@@ -18,8 +18,8 @@ import type {
 import { runExercise } from "@/features/runner/run-exercise";
 import type { RunResult } from "@/features/runner/types";
 import { Button } from "@/shared/ui/button";
+import { CodeEditor } from "@/shared/ui/code-editor";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
-import { CodeEditor } from "./code-editor";
 import { loadDraft, saveDraft } from "./draft";
 import { LoginNotice } from "./login-notice";
 import {
