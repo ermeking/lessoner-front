@@ -1,11 +1,5 @@
-import { redirect } from "@/i18n/navigation";
-import type { AppLocale } from "@/i18n/routing";
+import { Overview } from "@/features/admin-stats/overview";
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ locale: AppLocale }>;
-}) {
-  const { locale } = await params;
-  redirect({ href: "/admin/content", locale });
+export default function Page() {
+  return <Overview />;
 }

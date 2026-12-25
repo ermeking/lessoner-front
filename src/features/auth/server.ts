@@ -41,3 +41,10 @@ export async function requireStaff(locale: AppLocale): Promise<MeResponseDto> {
   if (me.role === "STUDENT") notFound();
   return me;
 }
+
+/** For the sections of the admin panel that a reviewer does not have. */
+export async function requireAdmin(locale: AppLocale): Promise<MeResponseDto> {
+  const me = await requireStaff(locale);
+  if (me.role !== "ADMIN") notFound();
+  return me;
+}

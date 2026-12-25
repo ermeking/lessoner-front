@@ -15,10 +15,10 @@ type Props = {
 export default async function AdminLayout({ children, params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  await requireStaff(locale as AppLocale);
+  const me = await requireStaff(locale as AppLocale);
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 lg:flex-row lg:gap-10">
-      <AdminNav />
+      <AdminNav isAdmin={me.role === "ADMIN"} />
       <div className="min-w-0 flex-1">{children}</div>
     </div>
   );

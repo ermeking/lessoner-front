@@ -229,11 +229,23 @@
     "logoutAllConfirm": "Log out",
     "currentPasswordWrong": "The current password is wrong."
   },
+  "reports": {
+    "openLesson": "Report a problem with the lesson",
+    "openExercise": "Report a problem with the exercise",
+    "title": "What is wrong?",
+    "message": "Message",
+    "send": "Send",
+    "sent": "Thank you! The message is sent."
+  },
   "admin": {
     "nav": {
       "label": "Admin sections",
       "content": "Content",
-      "review": "In review"
+      "review": "In review",
+      "overview": "Overview",
+      "reports": "Reports",
+      "stats": "Statistics",
+      "users": "Users"
     },
     "entity": {
       "tracks": "Track",
@@ -355,7 +367,106 @@
     "deleted": "Deleted",
     "deleteTitle": "Delete “{title}”?",
     "deleteText": "Everything inside it and its translations will be deleted too. This cannot be undone.",
-    "unsaved": "There are unsaved changes. Leave the page?"
+    "unsaved": "There are unsaved changes. Leave the page?",
+    "pages": {
+      "prev": "Back",
+      "next": "Forward",
+      "current": "Page {page} of {pages}, total: {total}"
+    },
+    "overview": {
+      "title": "Overview",
+      "toReview": "Translations in review",
+      "openReports": "New reports",
+      "usersTotal": "Users in total",
+      "newUsersLast7Days": "New in 7 days",
+      "submissionsLast7Days": "Code checks in 7 days",
+      "completedLessonsTotal": "Lessons completed in total"
+    },
+    "reports": {
+      "title": "Reports",
+      "filter": "Status",
+      "empty": "No reports.",
+      "statuses": {
+        "OPEN": "New",
+        "RESOLVED": "Resolved",
+        "DISMISSED": "Dismissed"
+      },
+      "to": {
+        "OPEN": "Reopen",
+        "RESOLVED": "Resolved",
+        "DISMISSED": "Dismiss"
+      },
+      "done": {
+        "OPEN": "The report is open again",
+        "RESOLVED": "Marked as resolved",
+        "DISMISSED": "The report is dismissed"
+      },
+      "language": "Student language: {language}",
+      "openLesson": "Lesson “{title}” on the site",
+      "editLesson": "Open the lesson in the admin panel",
+      "editExercise": "Open the exercise {slug} in the admin panel",
+      "resolvedBy": "{name}, {date}"
+    },
+    "stats": {
+      "title": "Where students get stuck",
+      "exercise": "Exercise",
+      "successRate": "Solved by",
+      "rate": "{percent} ({succeeded} of {attempted})",
+      "median": "Attempts to success, median",
+      "submissions": "All checks",
+      "noData": "no data",
+      "course": "Course",
+      "allCourses": "All courses",
+      "order": "Order",
+      "hardest": "Hardest first",
+      "easiest": "Easiest first",
+      "empty": "No exercises yet."
+    },
+    "users": {
+      "title": "Users",
+      "search": "Name or email",
+      "find": "Search",
+      "empty": "Nobody found.",
+      "user": "User",
+      "role": "Role",
+      "roles": {
+        "STUDENT": "Student",
+        "REVIEWER": "Reviewer",
+        "ADMIN": "Administrator"
+      },
+      "state": "State",
+      "active": "Active",
+      "blocked": "Blocked",
+      "emailVerified": "Confirmed",
+      "emailNotVerified": "Email not confirmed",
+      "registered": "Registered",
+      "language": "Language",
+      "submissions": "Code checks",
+      "completedLessons": "Lessons completed",
+      "block": "Block",
+      "blockTitle": "Block the user “{name}”?",
+      "blockText": "They will be logged out on all devices at once and will not be able to log in. Their progress and access are kept.",
+      "blockDone": "The user is blocked",
+      "unblock": "Unblock",
+      "unblockDone": "The user is unblocked",
+      "progress": "Progress",
+      "noProgress": "No courses started yet.",
+      "grants": "Access to paid courses",
+      "noGrants": "No access given.",
+      "sources": {
+        "PURCHASE": "Purchase",
+        "MANUAL": "Given manually",
+        "PROMO": "Promo code"
+      },
+      "revoke": "Revoke",
+      "revokeTitle": "Revoke access to the course “{title}”?",
+      "revokeText": "The paid lessons of the course will close at once. The progress is kept.",
+      "revokeDone": "Access is revoked",
+      "grantCourse": "Choose a course",
+      "note": "Reason (optional)",
+      "grant": "Give the course",
+      "grantDone": "Access is given"
+    }
   },
   "errors": {
     "NOT_FOUND": "Page not found",
