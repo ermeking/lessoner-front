@@ -108,7 +108,14 @@
       "AVAILABLE": "Lesson available",
       "LOCKED": "Complete the previous lesson first",
       "NO_ACCESS": "Available after purchase"
-    }
+    },
+    "markRead": "Lesson read",
+    "completed": "Lesson completed!",
+    "completedNext": "Next lesson",
+    "courseCompleted": "The whole course is completed!",
+    "toDashboard": "Go to the dashboard",
+    "lockedNotice": "The result does not count yet: complete the lesson <link>“{title}”</link> first.",
+    "notSaved": "The result is not saved. {reason}"
   },
   "exercise": {
     "editorLabel": "Code of the exercise “{title}”",
@@ -151,7 +158,11 @@
         "toThrow": "The function must not throw an error",
         "toBeCloseTo": "Received {received}, but another number is expected"
       }
-    }
+    },
+    "solved": "Exercise solved",
+    "showSolution": "Show solution",
+    "solutionLocked": "Opens after a right solution or all the hints.",
+    "solutionTitle": "Solution"
   },
   "auth": {
     "loginTitle": "Log in",
