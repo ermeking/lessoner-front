@@ -1,10 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { TranslationPending } from "@/features/catalog/translation-pending";
+import { ExerciseList } from "@/features/exercise/exercise-list";
 import type { CourseDetailDto, LessonDetailDto } from "@/gen/types";
 import { Markdown } from "@/lib/markdown";
 import { Breadcrumbs } from "./breadcrumbs";
 import { CourseOutline } from "./course-outline";
-import { ExercisesSlot } from "./exercises-slot";
 import { LessonNav } from "./lesson-nav";
 import { OutlineSheet } from "./outline-sheet";
 
@@ -55,7 +55,7 @@ export async function LessonPage({
           <Markdown source={lesson.body} />
         </div>
 
-        <ExercisesSlot exercises={lesson.exercises} />
+        <ExerciseList lesson={lesson} />
         <LessonNav
           courseSlug={course.slug}
           prev={lesson.prev}
