@@ -95,7 +95,6 @@
     "prev": "Previous lesson",
     "next": "Next lesson",
     "exercisesTitle": "Exercises",
-    "exercisesSoon": "Interactive exercises are coming soon. For now, the lesson can be read.",
     "purchaseTitle": "This lesson is available after purchase",
     "purchaseText": "This lesson is part of the paid course “{course}”. Payment will be available later.",
     "purchaseBack": "Back to the course program",
@@ -104,6 +103,49 @@
       "AVAILABLE": "Lesson available",
       "LOCKED": "Complete the previous lesson first",
       "NO_ACCESS": "Available after purchase"
+    }
+  },
+  "exercise": {
+    "editorLabel": "Code of the exercise “{title}”",
+    "run": "Check",
+    "running": "Checking…",
+    "reset": "Reset",
+    "resetTitle": "Go back to the starter code?",
+    "resetText": "The code you wrote will be deleted.",
+    "resetConfirm": "Reset",
+    "cancel": "Cancel",
+    "passed": "All tests passed!",
+    "failed": "The code did not pass the check",
+    "testsPassed": "Tests passed: {passed} of {total}",
+    "testPassed": "Passed",
+    "testFailed": "Failed",
+    "timeout": "The code ran for more than 3 seconds and was stopped. It may have an endless loop.",
+    "syntaxError": "Syntax error, line {line}",
+    "runtimeError": "Error while running",
+    "runtimeErrorLine": "Error while running, line {line}",
+    "sandboxError": "The check could not start in this browser. Try to reload the page or open it in another browser.",
+    "console": "Console",
+    "guestNotice": "<login>Log in</login> to save your progress.",
+    "hintTitle": "Hint {number}",
+    "openHint": "Hint {number} of {total}",
+    "failure": {
+      "toBe": "Expected {expected}, received {received}",
+      "toEqual": "Expected {expected}, received {received}",
+      "toBeTruthy": "Expected a truthy value, received {received}",
+      "toBeFalsy": "Expected a falsy value, received {received}",
+      "toContain": "Expected {received} to contain {expected}",
+      "toThrow": "Expected the function to throw an error",
+      "toBeCloseTo": "Expected about {expected}, received {received}",
+      "unknown": "The check failed, received {received}",
+      "not": {
+        "toBe": "Received {received}, but another value is expected",
+        "toEqual": "Received {received}, but another value is expected",
+        "toBeTruthy": "Expected a falsy value, received {received}",
+        "toBeFalsy": "Expected a truthy value, received {received}",
+        "toContain": "Expected {received} not to contain {expected}",
+        "toThrow": "The function must not throw an error",
+        "toBeCloseTo": "Received {received}, but another number is expected"
+      }
     }
   },
   "errors": {
