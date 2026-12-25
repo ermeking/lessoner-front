@@ -1,0 +1,108 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { describe, expect, it } from "vitest";
+import { HARNESS_SOURCE, HARNESS_VERSION } from "./harness-source";
+import { parseSandboxMessage } from "./messages";
+import { buildWorkerScript } from "./worker-script";
+
+describe("harness copy", () => {
+  it("the string sent into the sandbox is harness.js itself", () => {
+    const file = readFileSync(path.join(__dirname, "harness.js"), "utf8");
+    expect(HARNESS_SOURCE).toBe(file);
+    expect(file).toContain(`HARNESS_VERSION = '${HARNESS_VERSION}'`);
+  });
+});
+
+describe("buildWorkerScript", () => {
+  const CODE = "const a = 1;\nconst b = 2;";
+
+  it("maps lines of the script to lines of the student's code", () => {
+    const script = buildWorkerScript(CODE, "// tests", "ru");
+    const lines = script.source.split("\n");
+    const second = lines.indexOf("const b = 2;") + 1;
+    expect(script.toStudentLine(second)).toBe(2);
+    expect(script.toStudentLine(second - 1)).toBe(1);
+    expect(script.toStudentLine(second - 2)).toBeNull();
+    expect(script.toStudentLine(second + 1)).toBeNull();
+  });
+
+  it("a syntax error noticed after the code points to its last line", () => {
+    const script = buildWorkerScript(CODE, "// tests", "ru");
+    expect(script.toSyntaxErrorLine(100_000)).toBe(2);
+    expect(script.toSyntaxErrorLine(1)).toBe(1);
+  });
+
+  it("the script is valid JavaScript", () => {
+    const { source } = buildWorkerScript(
+      CODE,
+      "test({ ru: 't' }, () => {})",
+      "en",
+    );
+    expect(() => new vm.Script(source)).not.toThrow();
+  });
+});
+
+describe("parseSandboxMessage", () => {
+  it.each([
+    null,
+    "done",
+    {},
+    { type: "other" },
+    { type: "done" },
+    { type: "done", results: "x" },
+  ])("ignores %j", (data) => {
+    expect(parseSandboxMessage(data)).toBeNull();
+  });
+
+  it("keeps known fields only and fixes wrong types", () => {
+    expect(
+      parseSandboxMessage({
+        type: "done",
+        extra: 1,
+        results: [
+          { name: "a", passed: true, failure: { type: "error" }, html: "<b>" },
+          { name: 5, passed: "yes" },
+          {
+            name: "c",
+            passed: false,
+            failure: {
+              type: "assertion",
+              matcher: "toBe",
+              not: false,
+              received: "4",
+              expected: "5",
+            },
+          },
+          null,
+        ],
+        output: [{ level: "log", text: "x" }, { level: "evil", text: {} }, 7],
+      }),
+    ).toEqual({
+      type: "done",
+      results: [
+        { name: "a", passed: true },
+        {
+          name: "",
+          passed: false,
+          failure: { type: "error", name: "Error", message: "" },
+        },
+        {
+          name: "c",
+          passed: false,
+          failure: {
+            type: "assertion",
+            matcher: "toBe",
+            not: false,
+            received: "4",
+            expected: "5",
+          },
+        },
+      ],
+      output: [
+        { level: "log", text: "x" },
+        { level: "log", text: "" },
+      ],
+    });
+  });
+});

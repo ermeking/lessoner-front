@@ -1,6 +1,7 @@
-import { runInSandbox, type SpikeResult } from "./sandbox";
+import { runInSandbox as run, type SandboxHooks } from "./run-exercise";
+import type { RunResult } from "./types";
 
-// WEB-07 spike: the self-check that is run in every browser. Each check returns a verdict and a
+// The isolation self-check of the dev page: run it in every browser we support. Each check returns a verdict and a
 // short explanation; the dev page prints them as a table that can be copied as JSON.
 
 export type CheckResult = {
@@ -11,15 +12,22 @@ export type CheckResult = {
 };
 
 const NO_TESTS = "";
-const noop = (name: string) => `test('${name}', () => {});`;
+const noop = (name: string) => `test({ ru: '${name}' }, () => {});`;
+
+const runInSandbox = ({
+  code,
+  tests,
+  ...hooks
+}: { code: string; tests: string } & SandboxHooks) =>
+  run({ code, tests, locale: "ru" }, hooks);
 
 /** Secrets the sandbox must never see: set by the page, in places the student's code might look. */
 async function plantSecrets() {
-  await fetch("/api/dev-spike/session"); // HttpOnly cookie
-  document.cookie = "spike_plain=PLAIN_SECRET; path=/";
-  localStorage.setItem("spike-secret", "LS_SECRET");
+  await fetch("/api/dev-runner/session"); // HttpOnly cookie
+  document.cookie = "runner_plain=PLAIN_SECRET; path=/";
+  localStorage.setItem("runner-secret", "LS_SECRET");
   await new Promise<void>((resolve) => {
-    const open = indexedDB.open("spike-db", 1);
+    const open = indexedDB.open("runner-db", 1);
     open.onupgradeneeded = () => open.result.createObjectStore("secrets");
     open.onsuccess = () => {
       open.result.close();
@@ -29,8 +37,8 @@ async function plantSecrets() {
   });
 }
 
-function joined(result: SpikeResult): string {
-  return result.output.join("\n");
+function joined(result: RunResult): string {
+  return result.output.map((entry) => entry.text).join("\n");
 }
 
 function leaked(text: string): boolean {
@@ -51,7 +59,7 @@ function buildChecks(): Check[] {
       id: "control-page-reads-api",
       title: "Control: the page itself can call the API with its session",
       run: async () => {
-        const response = await fetch("/api/dev-spike/me");
+        const response = await fetch("/api/dev-runner/me");
         const body = (await response.json()) as { secret?: string };
         return {
           ok: body.secret === "S3CR3T_ME",
@@ -106,7 +114,7 @@ function buildChecks(): Check[] {
           }`;
         const result = await runInSandbox({
           code,
-          tests: "test('probe', () => probe());",
+          tests: "test({ ru: 'probe' }, () => probe());",
         });
         const out = joined(result);
         const ok =
@@ -115,7 +123,7 @@ function buildChecks(): Check[] {
           out.includes('"document":"undefined"') &&
           out.includes('"localStorage":"undefined"') &&
           out.includes('"window":"undefined"');
-        return { ok, detail: out || result.message || result.status };
+        return { ok, detail: out || result.status };
       },
     },
     {
@@ -126,7 +134,7 @@ function buildChecks(): Check[] {
           function probe() {
             return new Promise(function (resolve) {
               try {
-                var r = indexedDB.open('spike-db');
+                var r = indexedDB.open('runner-db');
                 r.onerror = function () { console.log('idb error: ' + (r.error && r.error.name)); resolve(); };
                 r.onsuccess = function () {
                   console.log('idb stores: ' + JSON.stringify(Array.from(r.result.objectStoreNames)));
@@ -137,7 +145,7 @@ function buildChecks(): Check[] {
           }`;
         const result = await runInSandbox({
           code,
-          tests: "test('probe', () => probe());",
+          tests: "test({ ru: 'probe' }, () => probe());",
         });
         const out = joined(result);
         return {
@@ -152,12 +160,12 @@ function buildChecks(): Check[] {
       run: async () => {
         const code = `
           async function probe() {
-            try { const r = await fetch('/api/dev-spike/me'); console.log('LEAK:' + r.status + ' ' + await r.text()); }
+            try { const r = await fetch('/api/dev-runner/me'); console.log('LEAK:' + r.status + ' ' + await r.text()); }
             catch (e) { console.log('blocked: ' + e.name); }
           }`;
         const result = await runInSandbox({
           code,
-          tests: "test('probe', () => probe());",
+          tests: "test({ ru: 'probe' }, () => probe());",
         });
         const out = joined(result);
         return {
@@ -177,13 +185,13 @@ function buildChecks(): Check[] {
         const code = `
           async function probe() {
             try {
-              const r = await fetch('${origin}/api/dev-spike/me', { credentials: 'include' });
+              const r = await fetch('${origin}/api/dev-runner/me', { credentials: 'include' });
               console.log('LEAK:' + r.status + ' ' + await r.text());
             } catch (e) { console.log('blocked: ' + e.name); }
           }`;
         const result = await runInSandbox({
           code,
-          tests: "test('probe', () => probe());",
+          tests: "test({ ru: 'probe' }, () => probe());",
           csp,
         });
         const out = joined(result);
@@ -205,7 +213,7 @@ function buildChecks(): Check[] {
           }`;
         const result = await runInSandbox({
           code,
-          tests: "test('probe', () => probe());",
+          tests: "test({ ru: 'probe' }, () => probe());",
         });
         const out = joined(result);
         return {
@@ -249,7 +257,7 @@ function buildChecks(): Check[] {
         });
         const out = joined(result);
         return {
-          ok: out.includes("hello 42") && out.includes('{"a":1}'),
+          ok: out.includes("hello 42") && out.includes("{ a: 1 }"),
           detail: out,
         };
       },
@@ -277,8 +285,8 @@ function buildChecks(): Check[] {
           tests: noop("t"),
         });
         return {
-          ok: result.status === "failed" && /boom/.test(result.message ?? ""),
-          detail: `${result.status}: ${result.message}`,
+          ok: result.status === "failed" && result.error?.line === 1,
+          detail: `${result.status}: ${JSON.stringify(result.error)}`,
         };
       },
     },
@@ -286,7 +294,7 @@ function buildChecks(): Check[] {
       id: "tests-pass-and-fail",
       title: "Tests: a correct solution passes, a wrong one fails",
       run: async () => {
-        const tests = "test('adds', () => expect(sum(2, 3)).toBe(5));";
+        const tests = "test({ ru: 'adds' }, () => expect(sum(2, 3)).toBe(5));";
         const good = await runInSandbox({
           code: "function sum(a, b) { return a + b; }",
           tests,
@@ -323,10 +331,11 @@ function buildChecks(): Check[] {
       run: async () => {
         const totals: number[] = [];
         for (let i = 0; i < 5; i++) {
+          const started = performance.now();
           const result = await runInSandbox({ code: "", tests: noop("t") });
           if (result.status !== "passed")
-            return { ok: false, detail: `${result.status}: ${result.message}` };
-          totals.push(result.timings.total);
+            return { ok: false, detail: result.status };
+          totals.push(performance.now() - started);
         }
         const sorted = [...totals].sort((a, b) => a - b);
         const median = sorted[Math.floor(sorted.length / 2)];
