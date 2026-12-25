@@ -112,3 +112,38 @@ test("a lesson without exercises is completed with a button", async ({
     0,
   );
 });
+
+test("the dashboard and the course page follow the progress without a reload", async ({
+  page,
+}) => {
+  await registerByApi(page);
+  await page.goto("/ru/dashboard");
+  await expect(page.getByText("Начатых курсов пока нет")).toBeVisible();
+  // Only links from here on: a full page load would hide a stale cache.
+  await page.getByRole("link", { name: /Основы JavaScript/ }).click();
+  await page.getByRole("link", { name: "Начать", exact: true }).click();
+  await expect(page).toHaveURL(/hello-world$/);
+  await solve(page, GREET);
+  await expect(page.getByText("Урок пройден!")).toBeVisible();
+
+  await page
+    .getByRole("navigation", { name: "Навигационная цепочка" })
+    .getByRole("link", { name: "Основы JavaScript" })
+    .click();
+  await expect(page.getByRole("link", { name: "Продолжить" })).toBeVisible();
+
+  await page.getByRole("button", { name: /Меню аккаунта/ }).click();
+  await page.getByRole("menuitem", { name: "Кабинет" }).click();
+  await expect(page.getByText("Пройдено уроков: 1 из 2")).toBeVisible();
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "50",
+  );
+  await page.getByRole("link", { name: "Продолжить" }).click();
+  await expect(page).toHaveURL(/variables$/);
+
+  await solve(page, "const sum = (a, b) => a + b;");
+  await page.getByRole("link", { name: "В кабинет" }).click();
+  await expect(page.getByText("Пройдено уроков: 2 из 2")).toBeVisible();
+  await expect(page.getByText("Продолжить обучение")).toHaveCount(0);
+});
