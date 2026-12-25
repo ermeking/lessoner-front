@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/shared/ui/theme-provider";
+import { Toaster } from "@/shared/ui/toaster";
 import { Header } from "@/shared/layout/header";
 import { Footer } from "@/shared/layout/footer";
 import { QueryProvider } from "@/lib/api/query-provider";
@@ -71,6 +72,7 @@ export default async function LocaleLayout({ children, params }: Props) {
               <Header />
               <main className="flex-1">{children}</main>
               <Footer />
+              <Toaster />
             </QueryProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
