@@ -29,3 +29,17 @@ export async function registerByApi(page: Page, name = "Айбек") {
   }).toPass({ intervals: [5_000], timeout: 70_000 });
   return email;
 }
+
+/** The administrator of the demo seed: ADMIN_EMAIL and ADMIN_PASSWORD from .env.example of edu-api. */
+export async function loginAsAdmin(page: Page) {
+  await expect(async () => {
+    const response = await page.request.post("/api/v1/auth/login", {
+      headers: { Origin: "http://localhost:3001" },
+      data: {
+        email: process.env.ADMIN_EMAIL ?? "admin@example.com",
+        password: process.env.ADMIN_PASSWORD ?? "change-me-please",
+      },
+    });
+    expect(response.status(), await response.text()).toBe(200);
+  }).toPass({ intervals: [5_000], timeout: 70_000 });
+}
