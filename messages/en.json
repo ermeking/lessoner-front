@@ -193,7 +193,14 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "greeting": "Hello, {name}!"
+    "greeting": "Hello, {name}!",
+    "continueTitle": "Continue learning",
+    "continue": "Continue",
+    "myCourses": "My courses",
+    "progress": "Lessons completed: {completed} of {total}",
+    "emptyTitle": "No courses started yet",
+    "emptyText": "A free course is a good start: your progress will appear here.",
+    "toCatalog": "All tracks"
   },
   "profile": {
     "title": "Profile",

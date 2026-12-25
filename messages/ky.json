@@ -193,7 +193,14 @@
   },
   "dashboard": {
     "title": "Кабинет",
-    "greeting": "Саламатсызбы, {name}!"
+    "greeting": "Саламатсызбы, {name}!",
+    "continueTitle": "Окууну улантуу",
+    "continue": "Улантуу",
+    "myCourses": "Менин курстарым",
+    "progress": "Өтүлгөн сабактар: {total} ичинен {completed}",
+    "emptyTitle": "Башталган курстар азырынча жок",
+    "emptyText": "Акысыз курстан баштаса болот: прогресс ушул жерде көрүнөт.",
+    "toCatalog": "Бардык багыттар"
   },
   "profile": {
     "title": "Профиль",
