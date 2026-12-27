@@ -193,7 +193,14 @@
   },
   "dashboard": {
     "title": "Кабинет",
-    "greeting": "Здравствуйте, {name}!"
+    "greeting": "Здравствуйте, {name}!",
+    "continueTitle": "Продолжить обучение",
+    "continue": "Продолжить",
+    "myCourses": "Мои курсы",
+    "progress": "Пройдено уроков: {completed} из {total}",
+    "emptyTitle": "Начатых курсов пока нет",
+    "emptyText": "Начать можно с бесплатного курса: прогресс появится здесь.",
+    "toCatalog": "Все направления"
   },
   "profile": {
     "title": "Профиль",
