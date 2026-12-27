@@ -1,22 +1,7 @@
-// Error codes of edu-api: docs/DOMAIN-SHARED.md, section 6.
-export type ApiErrorCode =
-  | "VALIDATION_ERROR"
-  | "UNAUTHORIZED"
-  | "INVALID_CREDENTIALS"
-  | "FORBIDDEN"
-  | "ORIGIN_FORBIDDEN"
-  | "USER_BLOCKED"
-  | "COURSE_NOT_PURCHASED"
-  | "LESSON_LOCKED"
-  | "SOLUTION_LOCKED"
-  | "NOT_FOUND"
-  | "EMAIL_TAKEN"
-  | "HAS_SUBMISSIONS"
-  | "INVALID_STATUS_TRANSITION"
-  | "TOKEN_INVALID"
-  | "PAYLOAD_TOO_LARGE"
-  | "RATE_LIMITED"
-  | "INTERNAL_ERROR";
+import type { ErrorCodeKey } from "@/gen/types";
+
+/** Error codes of edu-api: docs/DOMAIN-SHARED.md, section 6. */
+export type ApiErrorCode = ErrorCodeKey;
 
 export interface ApiErrorDetail {
   field: string;
@@ -67,7 +52,11 @@ export function isApiError(error: unknown): error is ApiError {
 
 function isErrorBody(
   body: unknown,
-): body is { code: ApiErrorCode; message?: string; details?: ApiErrorDetail[] } {
+): body is {
+  code: ApiErrorCode;
+  message?: string;
+  details?: ApiErrorDetail[];
+} {
   return (
     typeof body === "object" &&
     body !== null &&

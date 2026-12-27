@@ -17,7 +17,12 @@
     "themeSystem": "System",
     "changeLanguage": "Change language",
     "catalog": "Catalog",
-    "footerLabel": "Information"
+    "footerLabel": "Information",
+    "accountMenu": "Account menu: {name}",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "admin": "Admin panel",
+    "logout": "Log out"
   },
   "seo": {
     "defaultTitle": "A textbook for learning programming",
@@ -148,8 +153,89 @@
       }
     }
   },
+  "auth": {
+    "loginTitle": "Log in",
+    "loginSubmit": "Log in",
+    "registerTitle": "Sign up",
+    "registerSubmit": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "newPassword": "New password",
+    "passwordHint": "At least 8 characters.",
+    "google": "Continue with Google",
+    "forgotLink": "Forgot your password?",
+    "toRegister": "No account? Sign up",
+    "toLogin": "Already have an account? Log in",
+    "agreement": "By creating an account you accept the <terms>terms of use</terms> and the <privacy>privacy policy</privacy>.",
+    "forgotTitle": "Password recovery",
+    "forgotText": "We will send a link to change the password to this email.",
+    "forgotSubmit": "Send the link",
+    "forgotSent": "If this account exists, the email with the link is on its way. Check the spam folder too.",
+    "resetTitle": "New password",
+    "resetSubmit": "Save password",
+    "resetDone": "The password is changed. Log in again on all devices.",
+    "verifyTitle": "Confirm your email",
+    "verifySubmit": "Confirm email",
+    "verifyDone": "Your email is confirmed.",
+    "toDashboard": "Go to the dashboard"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "greeting": "Hello, {name}!"
+  },
+  "profile": {
+    "title": "Profile",
+    "personal": "Personal details",
+    "name": "Name",
+    "save": "Save",
+    "saved": "Saved",
+    "language": "Interface language",
+    "languages": {
+      "ru": "Русский",
+      "ky": "Кыргызча",
+      "en": "English"
+    },
+    "password": "Change password",
+    "passwordSet": "Password for logging in",
+    "currentPassword": "Current password",
+    "passwordSubmit": "Save password",
+    "passwordChanged": "The password is saved. Log in again on other devices.",
+    "verifyText": "Your email is not confirmed yet.",
+    "verifySend": "Send the email again",
+    "verifySent": "The email is sent. The link in it confirms your address.",
+    "sessions": "Devices",
+    "logoutAll": "Log out on all devices",
+    "logoutAllTitle": "Log out on all devices?",
+    "logoutAllText": "You will have to log in again everywhere, including here.",
+    "logoutAllConfirm": "Log out",
+    "currentPasswordWrong": "The current password is wrong."
+  },
   "errors": {
     "NOT_FOUND": "Page not found",
-    "INTERNAL_ERROR": "Something went wrong. Please try again."
+    "INTERNAL_ERROR": "Something went wrong. Please try again.",
+    "VALIDATION_ERROR": "Check the data you entered.",
+    "UNAUTHORIZED": "You need to log in.",
+    "INVALID_CREDENTIALS": "Wrong email or password.",
+    "FORBIDDEN": "You do not have permission to do this.",
+    "ORIGIN_FORBIDDEN": "The request was refused. Reload the page and try again.",
+    "USER_BLOCKED": "This account is blocked.",
+    "COURSE_NOT_PURCHASED": "The lesson is available after buying the course.",
+    "LESSON_LOCKED": "Complete the previous lesson first.",
+    "SOLUTION_LOCKED": "The solution opens after a right answer or all the hints.",
+    "EMAIL_TAKEN": "This email is already registered.",
+    "HAS_SUBMISSIONS": "It cannot be deleted: students already have data connected to it.",
+    "INVALID_STATUS_TRANSITION": "This status change is not allowed.",
+    "TOKEN_INVALID": "The link has expired or has already been used.",
+    "OAUTH_FAILED": "Could not log in with Google. Try again.",
+    "PAYLOAD_TOO_LARGE": "The code is too big: 50 KB at most.",
+    "RATE_LIMITED": "Too many requests. Try again in a minute.",
+    "validation": {
+      "required": "Required field",
+      "isEmail": "Wrong email format",
+      "minLength": "Minimum characters: {min}",
+      "maxLength": "Maximum characters: {max}",
+      "invalid": "Wrong value"
+    }
   }
 }

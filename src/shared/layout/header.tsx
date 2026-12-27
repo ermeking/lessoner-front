@@ -1,7 +1,7 @@
 import { BookOpen, GraduationCap } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/shared/ui/button";
+import { AccountMenu } from "@/features/auth/account-menu";
 import { LocaleSwitcher } from "@/shared/ui/locale-switcher";
 import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
@@ -31,9 +31,7 @@ export async function Header() {
         <div className="flex items-center gap-1">
           <LocaleSwitcher />
           <ThemeToggle />
-          <Button asChild size="sm" className="ml-1 min-h-11">
-            <Link href="/login">{t("login")}</Link>
-          </Button>
+          <AccountMenu />
         </div>
       </div>
     </header>

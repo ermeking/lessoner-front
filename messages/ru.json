@@ -17,7 +17,12 @@
     "themeSystem": "Системная",
     "changeLanguage": "Сменить язык",
     "catalog": "Каталог",
-    "footerLabel": "Информация"
+    "footerLabel": "Информация",
+    "accountMenu": "Меню аккаунта: {name}",
+    "dashboard": "Кабинет",
+    "profile": "Профиль",
+    "admin": "Админка",
+    "logout": "Выйти"
   },
   "seo": {
     "defaultTitle": "Учебник по программированию",
@@ -148,8 +153,89 @@
       }
     }
   },
+  "auth": {
+    "loginTitle": "Вход",
+    "loginSubmit": "Войти",
+    "registerTitle": "Регистрация",
+    "registerSubmit": "Создать аккаунт",
+    "email": "Email",
+    "password": "Пароль",
+    "name": "Имя",
+    "newPassword": "Новый пароль",
+    "passwordHint": "Не короче 8 символов.",
+    "google": "Войти через Google",
+    "forgotLink": "Забыт пароль?",
+    "toRegister": "Нет аккаунта? Регистрация",
+    "toLogin": "Уже есть аккаунт? Вход",
+    "agreement": "Создание аккаунта означает согласие с <terms>пользовательским соглашением</terms> и <privacy>политикой конфиденциальности</privacy>.",
+    "forgotTitle": "Восстановление пароля",
+    "forgotText": "На этот email придёт ссылка для смены пароля.",
+    "forgotSubmit": "Отправить ссылку",
+    "forgotSent": "Если такой аккаунт есть, письмо со ссылкой уже отправлено. Стоит проверить и папку «Спам».",
+    "resetTitle": "Новый пароль",
+    "resetSubmit": "Сохранить пароль",
+    "resetDone": "Пароль изменён. На всех устройствах нужно войти заново.",
+    "verifyTitle": "Подтверждение email",
+    "verifySubmit": "Подтвердить email",
+    "verifyDone": "Email подтверждён.",
+    "toDashboard": "В кабинет"
+  },
+  "dashboard": {
+    "title": "Кабинет",
+    "greeting": "Здравствуйте, {name}!"
+  },
+  "profile": {
+    "title": "Профиль",
+    "personal": "Личные данные",
+    "name": "Имя",
+    "save": "Сохранить",
+    "saved": "Сохранено",
+    "language": "Язык интерфейса",
+    "languages": {
+      "ru": "Русский",
+      "ky": "Кыргызча",
+      "en": "English"
+    },
+    "password": "Смена пароля",
+    "passwordSet": "Пароль для входа",
+    "currentPassword": "Текущий пароль",
+    "passwordSubmit": "Сохранить пароль",
+    "passwordChanged": "Пароль сохранён. На других устройствах нужно войти заново.",
+    "verifyText": "Email ещё не подтверждён.",
+    "verifySend": "Отправить письмо ещё раз",
+    "verifySent": "Письмо отправлено. Ссылка в нём подтвердит email.",
+    "sessions": "Устройства",
+    "logoutAll": "Выйти со всех устройств",
+    "logoutAllTitle": "Выйти со всех устройств?",
+    "logoutAllText": "Входить заново нужно будет везде, в том числе здесь.",
+    "logoutAllConfirm": "Выйти",
+    "currentPasswordWrong": "Текущий пароль неверный."
+  },
   "errors": {
     "NOT_FOUND": "Страница не найдена",
-    "INTERNAL_ERROR": "Что-то пошло не так. Попробуйте ещё раз."
+    "INTERNAL_ERROR": "Что-то пошло не так. Попробуйте ещё раз.",
+    "VALIDATION_ERROR": "Проверьте введённые данные.",
+    "UNAUTHORIZED": "Нужно войти в аккаунт.",
+    "INVALID_CREDENTIALS": "Неверный email или пароль.",
+    "FORBIDDEN": "Недостаточно прав для этого действия.",
+    "ORIGIN_FORBIDDEN": "Запрос отклонён. Обновите страницу и попробуйте ещё раз.",
+    "USER_BLOCKED": "Аккаунт заблокирован.",
+    "COURSE_NOT_PURCHASED": "Урок доступен после покупки курса.",
+    "LESSON_LOCKED": "Сначала нужно пройти предыдущий урок.",
+    "SOLUTION_LOCKED": "Решение откроется после верного ответа или всех подсказок.",
+    "EMAIL_TAKEN": "Этот email уже зарегистрирован.",
+    "HAS_SUBMISSIONS": "Удалить нельзя: с этим уже связаны данные учеников.",
+    "INVALID_STATUS_TRANSITION": "Такой переход статуса недопустим.",
+    "TOKEN_INVALID": "Ссылка устарела или уже использована.",
+    "OAUTH_FAILED": "Не удалось войти через Google. Попробуйте ещё раз.",
+    "PAYLOAD_TOO_LARGE": "Код слишком большой: максимум 50 КБ.",
+    "RATE_LIMITED": "Слишком много запросов. Попробуйте через минуту.",
+    "validation": {
+      "required": "Обязательное поле",
+      "isEmail": "Неверный формат email",
+      "minLength": "Минимум символов: {min}",
+      "maxLength": "Максимум символов: {max}",
+      "invalid": "Неверное значение"
+    }
   }
 }

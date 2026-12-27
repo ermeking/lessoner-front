@@ -1,0 +1,127 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useId, type ComponentProps } from "react";
+import {
+  type FieldError,
+  type FieldValues,
+  type Path,
+  type UseFormReturn,
+} from "react-hook-form";
+import { isApiError } from "@/lib/api/errors";
+import { Input } from "./input";
+
+type RuleKey = "required" | "isEmail" | "minLength" | "maxLength" | "invalid";
+
+/**
+ * One key for the same problem found by zod in the browser (`too_small`) and by the API (`minLength`).
+ * The texts are `errors.validation.<key>`.
+ */
+export function ruleKey(type: string, isEmpty: boolean): RuleKey {
+  if (isEmpty) return "required";
+  switch (type) {
+    case "invalid_format":
+    case "isEmail":
+      return "isEmail";
+    case "too_small":
+    case "minLength":
+      return "minLength";
+    case "too_big":
+    case "maxLength":
+      return "maxLength";
+    default:
+      return "invalid";
+  }
+}
+
+/** Puts the `details` of a VALIDATION_ERROR under their fields. False when there is nothing to show there. */
+export function applyServerErrors<T extends FieldValues, C, O>(
+  form: UseFormReturn<T, C, O>,
+  error: unknown,
+): boolean {
+  if (!isApiError(error) || error.code !== "VALIDATION_ERROR") return false;
+  const known = (error.details ?? []).filter(
+    (detail) => detail.field in form.getValues(),
+  );
+  for (const { field, rule } of known) {
+    form.setError(field as Path<T>, { type: rule });
+  }
+  return known.length > 0;
+}
+
+export function FieldErrorText({
+  id,
+  error,
+  value,
+  min,
+  max,
+}: {
+  id?: string;
+  error: FieldError | undefined;
+  value: unknown;
+  min?: number;
+  max?: number;
+}) {
+  const t = useTranslations("errors.validation");
+  if (!error) return null;
+  return (
+    <p id={id} role="alert" className="text-destructive text-sm">
+      {t(ruleKey(error.type, value === "" || value === undefined), {
+        min: min ?? 1,
+        max: max ?? 0,
+      })}
+    </p>
+  );
+}
+
+/** Label, input and the error under it, connected to a react-hook-form field. */
+export function FormField<T extends FieldValues, C, O>({
+  form,
+  name,
+  label,
+  hint,
+  min,
+  max,
+  ...input
+}: {
+  form: UseFormReturn<T, C, O>;
+  name: Path<T>;
+  label: string;
+  hint?: string;
+  min?: number;
+  max?: number;
+} & Omit<ComponentProps<"input">, "name" | "form" | "min" | "max">) {
+  const id = useId();
+  const { error } = form.getFieldState(name, form.formState);
+  return (
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="block text-sm font-medium">
+        {label}
+      </label>
+      <Input
+        id={id}
+        aria-invalid={Boolean(error)}
+        aria-describedby={
+          error ? `${id}-error` : hint ? `${id}-hint` : undefined
+        }
+        {...input}
+        {...form.register(name)}
+      />
+      {error ? (
+        <FieldErrorText
+          id={`${id}-error`}
+          error={error}
+          value={form.getValues(name)}
+          min={min}
+          max={max}
+        />
+      ) : (
+        hint && (
+          <p id={`${id}-hint`} className="text-muted-foreground text-sm">
+            {hint}
+          </p>
+        )
+      )}
+    </div>
+  );
+}
