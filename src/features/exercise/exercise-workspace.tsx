@@ -1,45 +1,116 @@
 "use client";
 
-import { Lightbulb, Play, RotateCcw } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { CircleCheck, Lightbulb, Play, RotateCcw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import type { ExerciseDto } from "@/gen/types";
-import { Link, usePathname } from "@/i18n/navigation";
+import {
+  learningGetLessonStateQueryKey,
+  useLearningGetLessonState,
+  useLearningOpenHint,
+  useLearningSubmit,
+} from "@/gen/hooks";
+import type {
+  ExerciseDto,
+  ExerciseStateResponseDto,
+  LessonStateResponseDto,
+} from "@/gen/types";
 import { runExercise } from "@/features/runner/run-exercise";
 import type { RunResult } from "@/features/runner/types";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { CodeEditor } from "./code-editor";
 import { loadDraft, saveDraft } from "./draft";
+import { LoginNotice } from "./login-notice";
+import {
+  type BlockingLesson,
+  LessonCompleted,
+  SaveError,
+} from "./progress-notice";
 import { ResultsPanel } from "./results-panel";
+import { Solution } from "./solution";
+import { useProgressUpdate } from "./use-progress-update";
 
 export type WorkspaceExercise = Pick<
   ExerciseDto,
   "id" | "title" | "starterCode" | "tests"
 >;
 
-/** Editor, run, results and hints. Browser only: the first render already reads the draft. */
-export function ExerciseWorkspace({
-  exercise,
-  hints,
-  isGuest,
-}: {
+type Props = {
+  lessonId: string;
   exercise: WorkspaceExercise;
   /** Rendered on the server by lib/markdown. */
   hints: ReactNode[];
   isGuest: boolean;
-}) {
+  blockingLesson: BlockingLesson;
+};
+
+const NO_PROGRESS = { passed: false, openedHints: 0, lastCode: null };
+
+/** For a signed-in student: waits for the saved progress, because the editor starts with the last code. */
+export function ExerciseWorkspace(props: Props) {
+  const { lessonId, exercise, isGuest } = props;
+  const state = useLearningGetLessonState(
+    { path: { id: lessonId } },
+    { query: { enabled: !isGuest } },
+  );
+  if (!isGuest && state.isPending) return <WorkspaceSkeleton />;
+  // If the progress did not load, the exercise still works.
+  const saved = state.data?.exercises.find(
+    (item) => item.exerciseId === exercise.id,
+  );
+  return <Workspace {...props} saved={saved ?? NO_PROGRESS} />;
+}
+
+export function WorkspaceSkeleton() {
+  return <div className="bg-muted h-52 animate-pulse rounded-lg" aria-hidden />;
+}
+
+/** Editor, run, results, hints and the solution. Browser only: the first render already reads the draft. */
+function Workspace({
+  lessonId,
+  exercise,
+  hints,
+  isGuest,
+  blockingLesson,
+  saved,
+}: Props & { saved: Omit<ExerciseStateResponseDto, "exerciseId"> }) {
   const t = useTranslations("exercise");
   const locale = useLocale();
-  const pathname = usePathname();
   const [code, setCode] = useState(
-    () => loadDraft(exercise.id) ?? exercise.starterCode,
+    () => loadDraft(exercise.id) ?? saved.lastCode ?? exercise.starterCode,
   );
   const [editorKey, setEditorKey] = useState(0);
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
   const [broken, setBroken] = useState(false);
-  const [openedHints, setOpenedHints] = useState(0);
+  // The guest's hints live here; for a student it is the number just opened, before the API answers.
+  const [localHints, setLocalHints] = useState(0);
+  const openedHints = Math.max(localHints, saved.openedHints);
+
+  const queryClient = useQueryClient();
+  const updateProgress = useProgressUpdate(lessonId);
+  const submit = useLearningSubmit({
+    mutation: {
+      onSuccess: (progress) => updateProgress(progress.lessonCompleted),
+    },
+  });
+  const openHint = useLearningOpenHint({
+    mutation: {
+      onSuccess: ({ openedLevel }) =>
+        queryClient.setQueryData<LessonStateResponseDto>(
+          learningGetLessonStateQueryKey({ path: { id: lessonId } }),
+          (data) =>
+            data && {
+              exercises: data.exercises.map((item) =>
+                item.exerciseId === exercise.id
+                  ? { ...item, openedHints: openedLevel }
+                  : item,
+              ),
+            },
+        ),
+    },
+  });
 
   function change(next: string) {
     setCode(next);
@@ -51,14 +122,37 @@ export function ExerciseWorkspace({
     setEditorKey((key) => key + 1);
     setResult(null);
     setBroken(false);
+    submit.reset();
+  }
+
+  function showNextHint() {
+    const level = openedHints + 1;
+    setLocalHints(level);
+    // Not saved — not a problem for reading: the next hint sends its own, higher level.
+    if (!isGuest)
+      openHint.mutate({ path: { id: exercise.id }, body: { level } });
   }
 
   async function run() {
     if (running) return;
     setRunning(true);
     setBroken(false);
+    submit.reset();
     try {
-      setResult(await runExercise({ code, tests: exercise.tests, locale }));
+      const run = await runExercise({ code, tests: exercise.tests, locale });
+      setResult(run);
+      // Every check is saved, the failed ones too: they show which exercises are hard.
+      if (!isGuest) {
+        submit.mutate({
+          path: { id: exercise.id },
+          body: {
+            code,
+            passed: run.status === "passed",
+            testsPassed: run.results.filter((test) => test.passed).length,
+            testsTotal: run.results.length,
+          },
+        });
+      }
     } catch {
       // Not the student's fault: the browser did not let the sandbox start.
       setResult(null);
@@ -70,6 +164,12 @@ export function ExerciseWorkspace({
 
   return (
     <div className="space-y-4">
+      {saved.passed && (
+        <p className="text-success flex items-center gap-2 font-medium">
+          <CircleCheck className="size-5" aria-hidden />
+          {t("solved")}
+        </p>
+      )}
       <CodeEditor
         key={editorKey}
         initialCode={code}
@@ -111,19 +211,12 @@ export function ExerciseWorkspace({
         {result && <ResultsPanel result={result} />}
       </div>
 
-      {isGuest && result && (
-        <p className="border-border bg-muted rounded-lg border px-4 py-3">
-          {t.rich("guestNotice", {
-            login: (chunks) => (
-              <Link
-                href={{ pathname: "/login", query: { next: pathname } }}
-                className="font-medium underline underline-offset-4"
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
+      {isGuest && result && <LoginNotice />}
+      {submit.data?.lessonCompleted && (
+        <LessonCompleted progress={submit.data} />
+      )}
+      {submit.isError && (
+        <SaveError error={submit.error} blockingLesson={blockingLesson} />
       )}
 
       {hints.length > 0 && (
@@ -145,13 +238,20 @@ export function ExerciseWorkspace({
             <Button
               variant="ghost"
               className="min-h-11 px-3 text-base"
-              onClick={() => setOpenedHints((count) => count + 1)}
+              onClick={showNextHint}
             >
               <Lightbulb aria-hidden />
               {t("openHint", { number: openedHints + 1, total: hints.length })}
             </Button>
           )}
         </div>
+      )}
+
+      {!isGuest && (
+        <Solution
+          exerciseId={exercise.id}
+          isOpen={saved.passed || openedHints >= hints.length}
+        />
       )}
     </div>
   );

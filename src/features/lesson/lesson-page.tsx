@@ -55,7 +55,7 @@ export async function LessonPage({
           <Markdown source={lesson.body} />
         </div>
 
-        <ExerciseList lesson={lesson} />
+        <ExerciseList lesson={lesson} course={course} />
         <LessonNav
           courseSlug={course.slug}
           prev={lesson.prev}
