@@ -7,3 +7,6 @@ test-results
 coverage
 *.md
 .env*
+.github
+.claude
+docs
