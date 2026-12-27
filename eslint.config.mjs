@@ -34,6 +34,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",
+    // A copy from edu-content (`pnpm runner:sync`).
+    "src/features/runner/harness.js",
   ]),
 ]);
 

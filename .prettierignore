@@ -6,3 +6,5 @@ public
 coverage
 playwright-report
 test-results
+src/features/runner/harness.js
+src/features/runner/harness-source.ts

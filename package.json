@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "api:gen": "kubb generate"
+    "api:gen": "kubb generate",
+    "runner:sync": "node scripts/sync-harness.mjs"
   },
   "dependencies": {
     "@shikijs/rehype": "^4.6.1",
