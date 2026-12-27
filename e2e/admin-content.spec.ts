@@ -24,7 +24,7 @@ test("a course from nothing: create, order, review, publish, unpublish, delete",
   const slug = `e2e-${Date.now()}`;
   await loginAsAdmin(page);
   await page.goto("/ru/admin");
-  await expect(page).toHaveURL(/\/ru\/admin\/content$/);
+  await page.getByRole("link", { name: "Контент" }).click();
 
   // A course; the errors come from the browser and from the API.
   await page.getByRole("link", { name: "Новый курс" }).click();

@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { TranslationPending } from "@/features/catalog/translation-pending";
 import { ExerciseList } from "@/features/exercise/exercise-list";
 import type { CourseDetailDto, LessonDetailDto } from "@/gen/types";
+import { ReportProblem } from "@/features/reports/report-problem";
 import { Markdown } from "@/lib/markdown";
 import { Breadcrumbs } from "./breadcrumbs";
 import { CourseOutline } from "./course-outline";
@@ -56,6 +57,12 @@ export async function LessonPage({
         </div>
 
         <ExerciseList lesson={lesson} course={course} />
+        {/* Only a signed-in visitor has a lesson state. */}
+        {lesson.state !== null && (
+          <div className="mt-8">
+            <ReportProblem lessonId={lesson.id} />
+          </div>
+        )}
         <LessonNav
           courseSlug={course.slug}
           prev={lesson.prev}

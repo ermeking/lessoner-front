@@ -114,10 +114,12 @@ test("profile: name, language, password, all devices", async ({
   await noOverflow(page);
   await expect(page.getByText("Email ещё не подтверждён.")).toBeVisible();
 
+  // The menu appears after hydration: text typed before it would be mixed with the old value.
+  await expect(menu(page)).toBeVisible();
   await field(page, "Имя").fill("Бермет");
   await page.getByRole("button", { name: "Сохранить", exact: true }).click();
   await expect(page.getByText("Сохранено")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Бермет/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Меню аккаунта: Бермет" })).toBeVisible();
 
   await page.getByLabel("Язык интерфейса").selectOption("en");
   await expect(page).toHaveURL(/\/en\/profile$/);
