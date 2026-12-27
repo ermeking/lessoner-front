@@ -1,0 +1,54 @@
+name: QA
+
+# The whole way of a student against a deployed site (QA-01). Started by hand.
+# Secrets: QA_ADMIN_EMAIL, QA_ADMIN_PASSWORD.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Address of the site, e.g. https://example.kg
+        required: true
+      course:
+        description: Slug of a free published course
+        default: demo-js
+        required: true
+      lesson:
+        description: Slug of its first lesson, without a Kyrgyz translation
+        default: hello-world
+        required: true
+      solutions:
+        description: Solutions of its exercises in order, separated by a line with ---
+        default: "function greet() { console.log('Hello, World!'); }"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  journey:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:qa
+        env:
+          E2E_BASE_URL: ${{ inputs.base_url }}
+          QA_COURSE: ${{ inputs.course }}
+          QA_LESSON: ${{ inputs.lesson }}
+          QA_SOLUTIONS: ${{ inputs.solutions }}
+          ADMIN_EMAIL: ${{ secrets.QA_ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.QA_ADMIN_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: qa-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
