@@ -1,11 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 
-// The sections come with WEB-11 and WEB-12.
-export default async function Page() {
-  const t = await getTranslations("nav");
-  return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("admin")}</h1>
-    </div>
-  );
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: AppLocale }>;
+}) {
+  const { locale } = await params;
+  redirect({ href: "/admin/content", locale });
 }

@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import { useId, type ComponentProps } from "react";
 import {
-  type FieldError,
   type FieldValues,
   type Path,
   type UseFormReturn,
@@ -11,18 +10,39 @@ import {
 import { isApiError } from "@/lib/api/errors";
 import { Input } from "./input";
 
-type RuleKey = "required" | "isEmail" | "minLength" | "maxLength" | "invalid";
+type RuleKey =
+  | "required"
+  | "isEmail"
+  | "minLength"
+  | "maxLength"
+  | "slug"
+  | "unique"
+  | "zeroForFree"
+  | "positiveForPaid"
+  | "invalid";
 
 /**
  * One key for the same problem found by zod in the browser (`too_small`) and by the API (`minLength`).
  * The texts are `errors.validation.<key>`.
  */
-export function ruleKey(type: string, isEmpty: boolean): RuleKey {
-  if (isEmpty) return "required";
+export function ruleKey(
+  type: string,
+  isEmpty: boolean,
+  format?: "slug",
+): RuleKey {
+  if (isEmpty && !type.endsWith("Paid")) return "required";
   switch (type) {
+    // The only two formats in the forms are emails and slugs.
     case "invalid_format":
+      return format === "slug" ? "slug" : "isEmail";
     case "isEmail":
       return "isEmail";
+    case "matches":
+      return "slug";
+    case "unique":
+    case "zeroForFree":
+    case "positiveForPaid":
+      return type;
     case "too_small":
     case "minLength":
       return "minLength";
@@ -55,21 +75,26 @@ export function FieldErrorText({
   value,
   min,
   max,
+  format,
 }: {
   id?: string;
-  error: FieldError | undefined;
+  error: { type?: string } | undefined;
   value: unknown;
   min?: number;
   max?: number;
+  format?: "slug";
 }) {
   const t = useTranslations("errors.validation");
   if (!error) return null;
   return (
     <p id={id} role="alert" className="text-destructive text-sm">
-      {t(ruleKey(error.type, value === "" || value === undefined), {
-        min: min ?? 1,
-        max: max ?? 0,
-      })}
+      {t(
+        ruleKey(error.type ?? "", value === "" || value === undefined, format),
+        {
+          min: min ?? 1,
+          max: max ?? 0,
+        },
+      )}
     </p>
   );
 }
@@ -82,6 +107,7 @@ export function FormField<T extends FieldValues, C, O>({
   hint,
   min,
   max,
+  format,
   ...input
 }: {
   form: UseFormReturn<T, C, O>;
@@ -90,6 +116,7 @@ export function FormField<T extends FieldValues, C, O>({
   hint?: string;
   min?: number;
   max?: number;
+  format?: "slug";
 } & Omit<ComponentProps<"input">, "name" | "form" | "min" | "max">) {
   const id = useId();
   const { error } = form.getFieldState(name, form.formState);
@@ -114,6 +141,7 @@ export function FormField<T extends FieldValues, C, O>({
           value={form.getValues(name)}
           min={min}
           max={max}
+          format={format}
         />
       ) : (
         hint && (

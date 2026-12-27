@@ -3,6 +3,7 @@
 import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { javascript } from "@codemirror/lang-javascript";
+import { markdown } from "@codemirror/lang-markdown";
 import {
   bracketMatching,
   indentOnInput,
@@ -52,13 +53,17 @@ const theme = EditorView.theme({
 export function CodeEditor({
   initialCode,
   label,
+  language = "js",
   onChange,
   onRun,
 }: {
   initialCode: string;
   label: string;
+  /** Markdown wraps long lines. */
+  language?: "js" | "markdown";
   onChange: (code: string) => void;
-  onRun: () => void;
+  /** Ctrl/Cmd+Enter. */
+  onRun?: () => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const handlers = useRef({ onChange, onRun });
@@ -77,8 +82,8 @@ export function CodeEditor({
               {
                 key: "Mod-Enter",
                 run: () => {
-                  handlers.current.onRun();
-                  return true;
+                  handlers.current.onRun?.();
+                  return Boolean(handlers.current.onRun);
                 },
               },
             ]),
@@ -95,7 +100,9 @@ export function CodeEditor({
             ...defaultKeymap,
             ...historyKeymap,
           ]),
-          javascript(),
+          language === "js"
+            ? javascript()
+            : [markdown(), EditorView.lineWrapping],
           syntaxHighlighting(classHighlighter),
           theme,
           EditorView.contentAttributes.of({

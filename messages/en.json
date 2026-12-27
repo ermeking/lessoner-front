@@ -229,6 +229,134 @@
     "logoutAllConfirm": "Log out",
     "currentPasswordWrong": "The current password is wrong."
   },
+  "admin": {
+    "nav": {
+      "label": "Admin sections",
+      "content": "Content",
+      "review": "In review"
+    },
+    "entity": {
+      "tracks": "Track",
+      "courses": "Course",
+      "modules": "Module",
+      "lessons": "Lesson",
+      "exercises": "Exercise"
+    },
+    "status": {
+      "NONE": "No translation",
+      "DRAFT": "Draft",
+      "REVIEW": "In review",
+      "PUBLISHED": "Published"
+    },
+    "content": {
+      "title": "Content",
+      "tracks": "Tracks",
+      "courses": "Courses",
+      "empty": "Nothing here yet.",
+      "hidden": "Hidden",
+      "openTranslation": "{title}: {language}, {status}",
+      "path": "Location",
+      "back": "Back",
+      "noParent": "It is not clear where to add the element. Open the parent and use the add button there.",
+      "gone": "The element is not found: it may have been deleted.",
+      "addCourse": "Add a course…",
+      "add": {
+        "tracks": "New track",
+        "courses": "New course",
+        "modules": "New module",
+        "lessons": "New lesson",
+        "exercises": "New exercise"
+      }
+    },
+    "sections": {
+      "translations": "Translations",
+      "settings": "Settings",
+      "children": "Content and order",
+      "courses": "Courses and order"
+    },
+    "fields": {
+      "slug": "Slug",
+      "slugHint": "A part of the page address. Better not to change it after publishing.",
+      "icon": "Icon",
+      "position": "Position",
+      "isPublished": "Published",
+      "level": "Level",
+      "levelOptions": {
+        "JUNIOR": "Junior",
+        "MIDDLE": "Middle",
+        "SENIOR": "Senior"
+      },
+      "access": "Access",
+      "accessOptions": {
+        "FREE": "Free",
+        "PAID": "Paid"
+      },
+      "price": "Price, som",
+      "coverUrl": "Cover address",
+      "minutes": "Lesson time, min",
+      "isPreview": "Open without buying",
+      "timeLimitSec": "Time limit, s",
+      "isInterview": "For interviews",
+      "starterCode": "Starter code",
+      "solution": "Reference solution",
+      "tests": "Tests",
+      "title": "Title",
+      "shortDescription": "Short description",
+      "description": "Description",
+      "body": "Lesson text",
+      "statement": "Statement",
+      "hint": "Hint {number}"
+    },
+    "order": {
+      "empty": "Nothing here yet.",
+      "up": "Move up: {title}",
+      "down": "Move down: {title}",
+      "remove": "Remove: {title}"
+    },
+    "exercise": {
+      "runSolution": "Run the solution",
+      "brokenTitle": "The solution does not pass the tests",
+      "brokenText": "Students will not be able to solve this exercise. Save it anyway?",
+      "brokenConfirm": "Save"
+    },
+    "translation": {
+      "languages": "Translation language",
+      "original": "Russian original",
+      "noOriginal": "There is no Russian text yet.",
+      "editor": "Translation",
+      "preview": "Preview",
+      "edit": "Edit",
+      "saveFirst": "The status can be changed after saving.",
+      "to": {
+        "REVIEW": "Send to review",
+        "PUBLISHED": "Publish",
+        "DRAFT": "Unpublish"
+      },
+      "done": {
+        "REVIEW": "Sent to review",
+        "PUBLISHED": "Published",
+        "DRAFT": "Unpublished"
+      },
+      "unpublishTitle": "Unpublish “{title}” ({language})?",
+      "unpublishText": "Students will see the Russian version marked “Translation in progress”.",
+      "unpublishTextRu": "The page will also disappear in the languages without their own published translation."
+    },
+    "review": {
+      "title": "In review",
+      "language": "Language",
+      "all": "All",
+      "empty": "Nothing to review."
+    },
+    "save": "Save",
+    "saved": "Saved",
+    "create": "Create",
+    "created": "Created",
+    "delete": "Delete",
+    "deleted": "Deleted",
+    "deleteTitle": "Delete “{title}”?",
+    "deleteText": "Everything inside it and its translations will be deleted too. This cannot be undone.",
+    "unsaved": "There are unsaved changes. Leave the page?"
+  },
   "errors": {
     "NOT_FOUND": "Page not found",
     "INTERNAL_ERROR": "Something went wrong. Please try again.",
@@ -253,7 +381,11 @@
       "isEmail": "Wrong email format",
       "minLength": "Minimum characters: {min}",
       "maxLength": "Maximum characters: {max}",
-      "invalid": "Wrong value"
+      "invalid": "Wrong value",
+      "slug": "Only lower-case Latin letters, digits and hyphens",
+      "unique": "This slug is already taken",
+      "zeroForFree": "A free course costs 0",
+      "positiveForPaid": "A paid course needs a price"
     }
   }
 }
