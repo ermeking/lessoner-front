@@ -25,6 +25,7 @@
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-success: var(--success);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
@@ -64,6 +65,12 @@
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
+  --success: oklch(0.5 0.13 150);
+  --code-keyword: oklch(0.5 0.19 20);
+  --code-string: oklch(0.42 0.1 250);
+  --code-number: oklch(0.48 0.17 260);
+  --code-active-line: oklch(0.145 0 0 / 4%);
+  --code-selection: oklch(0.7 0.1 250 / 35%);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -99,6 +106,12 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.78 0.16 150);
+  --code-keyword: oklch(0.75 0.14 20);
+  --code-string: oklch(0.82 0.08 240);
+  --code-number: oklch(0.78 0.11 250);
+  --code-active-line: oklch(1 0 0 / 5%);
+  --code-selection: oklch(0.6 0.12 250 / 45%);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -144,7 +157,7 @@
     @apply mt-8 mb-2 text-xl font-semibold;
   }
   .prose-content a {
-    @apply font-medium text-primary underline underline-offset-4;
+    @apply text-primary font-medium underline underline-offset-4;
   }
   .prose-content ul {
     @apply list-disc pl-6;
@@ -156,10 +169,10 @@
     @apply mt-1;
   }
   .prose-content blockquote {
-    @apply border-l-2 border-border pl-4 text-muted-foreground italic;
+    @apply border-border text-muted-foreground border-l-2 pl-4 italic;
   }
   .prose-content :not(pre) > code {
-    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em];
+    @apply bg-muted rounded px-1.5 py-0.5 font-mono text-[0.9em];
   }
   .prose-content pre code {
     @apply font-mono;
@@ -170,13 +183,13 @@
   .prose-content th,
   .prose-content td {
     /* Columns keep a readable width on phones; the wrapper scrolls instead. */
-    @apply min-w-36 border border-border px-3 py-2 text-left align-top;
+    @apply border-border min-w-36 border px-3 py-2 text-left align-top;
   }
   .prose-content th {
     @apply bg-muted font-semibold;
   }
   .prose-content hr {
-    @apply my-8 border-border;
+    @apply border-border my-8;
   }
 }
 
@@ -190,4 +203,24 @@
 .dark .shiki span {
   color: var(--shiki-dark);
   background-color: var(--shiki-dark-bg);
+}
+
+/* Syntax colors of the exercise editor (classHighlighter of CodeMirror). */
+.cm-editor {
+  .tok-keyword,
+  .tok-operator {
+    color: var(--code-keyword);
+  }
+  .tok-string,
+  .tok-string2 {
+    color: var(--code-string);
+  }
+  .tok-number,
+  .tok-bool,
+  .tok-atom {
+    color: var(--code-number);
+  }
+  .tok-comment {
+    color: var(--muted-foreground);
+  }
 }
