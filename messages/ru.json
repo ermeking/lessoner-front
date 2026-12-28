@@ -307,6 +307,11 @@
       "coverUrl": "Адрес обложки",
       "minutes": "Время на урок, мин",
       "isPreview": "Открыт без покупки",
+      "runtime": "Язык задания",
+      "runtimeOptions": {
+        "JS": "JavaScript",
+        "SQL": "SQL"
+      },
       "timeLimitSec": "Лимит времени, с",
       "isInterview": "Для собеседований",
       "starterCode": "Стартовый код",

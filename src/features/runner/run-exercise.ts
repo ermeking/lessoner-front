@@ -1,6 +1,11 @@
 import { parseSandboxMessage } from "./messages";
 import { RunnerError, type RunOptions, type RunResult } from "./types";
-import { buildWorkerScript } from "./worker-script";
+import { loadSqlite } from "./sqlite";
+import {
+  buildSqlWorkerScript,
+  buildWorkerScript,
+  type WorkerScript,
+} from "./worker-script";
 
 // The isolation scheme and why it is like this: docs/runner-spike.md.
 //
@@ -24,6 +29,7 @@ const IFRAME_SCRIPT = `(function () {
       page.postMessage({ type: 'fatal', message: String(error) }, '*');
       return;
     }
+    if (data.binary) worker.postMessage(data.binary);
     worker.onmessage = function (e) { page.postMessage(e.data, '*'); };
     worker.onerror = function (e) {
       e.preventDefault();
@@ -59,17 +65,30 @@ export function runExercise(options: RunOptions): Promise<RunResult> {
   return runInSandbox(options);
 }
 
-export function runInSandbox(
-  { code, tests, locale }: RunOptions,
-  { csp = true, onReady }: SandboxHooks = {},
+export async function runInSandbox(
+  { code, tests, locale, runtime = "JS" }: RunOptions,
+  hooks: SandboxHooks = {},
+): Promise<RunResult> {
+  // The editor may give Windows line endings; the browser counts lines the same way either way.
+  const source = code.replaceAll("\r\n", "\n");
+  if (runtime === "JS") {
+    return startSandbox(buildWorkerScript(source, tests, locale), hooks);
+  }
+  // Loaded before the sandbox starts, so a slow connection does not eat the time limit.
+  const { glue, wasm } = await loadSqlite();
+  return startSandbox(
+    buildSqlWorkerScript(source, tests, locale, glue),
+    hooks,
+    wasm,
+  );
+}
+
+function startSandbox(
+  script: WorkerScript,
+  { csp = true, onReady }: SandboxHooks,
+  binary?: ArrayBuffer,
 ): Promise<RunResult> {
   return new Promise((resolve, reject) => {
-    // The editor may give Windows line endings; the browser counts lines the same way either way.
-    const script = buildWorkerScript(
-      code.replaceAll("\r\n", "\n"),
-      tests,
-      locale,
-    );
     const iframe = document.createElement("iframe");
     iframe.setAttribute("sandbox", "allow-scripts");
     iframe.setAttribute("aria-hidden", "true");
@@ -115,7 +134,7 @@ export function runInSandbox(
           );
           // The origin of the sandbox is opaque, so "*" is the only possible target.
           iframe.contentWindow?.postMessage(
-            { type: "run", script: script.source },
+            { type: "run", script: script.source, binary },
             "*",
           );
           return;

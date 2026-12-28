@@ -170,5 +170,68 @@ test("the isolation self-check passes", async ({ page }) => {
     .allTextContents();
   expect(failed, failed.join("\n")).toEqual([]);
   await expect(page.getByTestId("verdict")).toHaveText("PASS");
-  expect(await page.locator('[data-testid^="check-"]').count()).toBe(15);
+  expect(await page.locator('[data-testid^="check-"]').count()).toBe(16);
+});
+
+test.describe("SQL", () => {
+  const DATABASE =
+    "database(`CREATE TABLE products (name TEXT, price INTEGER); INSERT INTO products VALUES ('Tea', 90), ('Cup', NULL);`);\n";
+  const TESTS = `${DATABASE}test({ ru: 'Все товары' }, () => {
+    expect(rows()).toEqual([['Tea', 90], ['Cup', null]]);
+    expect(rows("DELETE FROM products WHERE name = 'Tea'")).toEqual([['Cup', null]]);
+  });`;
+  test.beforeEach(({ page }) =>
+    page.getByRole("combobox", { name: "Runtime" }).selectOption("SQL"),
+  );
+
+  test("runs the query and prints its result", async ({ page }) => {
+    const result = await run(page, "SELECT * FROM products", TESTS);
+    expect(result).toMatchObject({
+      status: "passed",
+      output: [
+        {
+          level: "log",
+          text: "name | price\n-----+------\nTea  | 90\nCup  | NULL",
+        },
+      ],
+    });
+  });
+
+  test("a wrong query is the student's error, not JavaScript", async ({
+    page,
+  }) => {
+    const wrong = await run(page, "SELECT prise FROM products", TESTS);
+    expect(wrong).toMatchObject({
+      status: "failed",
+      results: [],
+      error: {
+        line: null,
+        failure: { name: "SQL", message: "no such column: prise" },
+      },
+    });
+    const script = await run(page, '"}); postMessage("x"); ({"', TESTS);
+    expect(script.error?.failure.name).toBe("SQL");
+  });
+
+  test("an endless query is stopped", async ({ page }) => {
+    const result = await run(
+      page,
+      "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) SELECT count(*) FROM n",
+      TESTS,
+    );
+    expect(result.status).toBe("timeout");
+  });
+
+  test("the network is closed after SQLite is loaded too", async ({ page }) => {
+    const result = await run(
+      page,
+      "SELECT 1",
+      `${DATABASE}test({ ru: 'сеть' }, async () => {
+        let blocked = false;
+        try { await fetch('${new URL("/api/v1/health", page.url()).href}'); } catch { blocked = true; }
+        expect(blocked).toBe(true);
+      });`,
+    );
+    expect(result.status).toBe("passed");
+  });
 });

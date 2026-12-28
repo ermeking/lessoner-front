@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLocale } from "next-intl";
+import type { RuntimeKey } from "@/gen/types";
 import { Button } from "@/shared/ui/button";
 import { runExercise } from "./run-exercise";
 
@@ -25,6 +26,7 @@ export function PlaygroundClient() {
   const locale = useLocale();
   const [code, setCode] = useState(CODE);
   const [tests, setTests] = useState(TESTS);
+  const [runtime, setRuntime] = useState<RuntimeKey>("JS");
   const [result, setResult] = useState("");
   const [running, setRunning] = useState(false);
 
@@ -33,7 +35,7 @@ export function PlaygroundClient() {
     setResult("");
     const started = performance.now();
     try {
-      const value = await runExercise({ code, tests, locale });
+      const value = await runExercise({ code, tests, locale, runtime });
       const ms = Math.round(performance.now() - started);
       setResult(JSON.stringify({ ...value, ms }, null, 2));
     } catch (error) {
@@ -44,6 +46,17 @@ export function PlaygroundClient() {
 
   return (
     <div className="space-y-4">
+      <label className="block space-y-1 text-sm">
+        <span>{"Runtime"}</span>
+        <select
+          className={FIELD}
+          value={runtime}
+          onChange={(event) => setRuntime(event.target.value as RuntimeKey)}
+        >
+          <option>{"JS"}</option>
+          <option>{"SQL"}</option>
+        </select>
+      </label>
       <label className="block space-y-1 text-sm">
         <span>{"Code"}</span>
         <textarea

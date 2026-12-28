@@ -4,13 +4,29 @@ import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { HARNESS_SOURCE, HARNESS_VERSION } from "./harness-source";
 import { parseSandboxMessage } from "./messages";
-import { buildWorkerScript } from "./worker-script";
+import { SQL_RUNTIME_SOURCE, SQL_RUNTIME_VERSION } from "./sql-runtime-source";
+import { buildSqlWorkerScript, buildWorkerScript } from "./worker-script";
 
 describe("harness copy", () => {
   it("the string sent into the sandbox is harness.js itself", () => {
     const file = readFileSync(path.join(__dirname, "harness.js"), "utf8");
     expect(HARNESS_SOURCE).toBe(file);
     expect(file).toContain(`HARNESS_VERSION = '${HARNESS_VERSION}'`);
+  });
+
+  it("the same for sql-runtime.js", () => {
+    const file = readFileSync(path.join(__dirname, "sql-runtime.js"), "utf8");
+    expect(SQL_RUNTIME_SOURCE).toBe(file);
+    expect(file).toContain(`SQL_RUNTIME_VERSION = '${SQL_RUNTIME_VERSION}'`);
+  });
+});
+
+describe("buildSqlWorkerScript", () => {
+  it("the query stays a string, whatever is in it", () => {
+    const query = "'); hacked = true; `${1}` \" \n */ \\ \u2028";
+    const { source } = buildSqlWorkerScript(query, "database('')", "ru", "");
+    expect(source).toContain(`code: ${JSON.stringify(query)} }`);
+    expect(() => new vm.Script(source)).not.toThrow();
   });
 });
 

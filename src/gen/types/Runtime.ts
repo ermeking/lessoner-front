@@ -5,6 +5,7 @@
 
 export const runtime = {
   JS: 'JS',
+  SQL: 'SQL',
 } as const;
 
 export type RuntimeKey = (typeof runtime)[keyof typeof runtime]

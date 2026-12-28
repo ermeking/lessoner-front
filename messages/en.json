@@ -307,6 +307,11 @@
       "coverUrl": "Cover address",
       "minutes": "Lesson time, min",
       "isPreview": "Open without buying",
+      "runtime": "Exercise language",
+      "runtimeOptions": {
+        "JS": "JavaScript",
+        "SQL": "SQL"
+      },
       "timeLimitSec": "Time limit, s",
       "isInterview": "For interviews",
       "starterCode": "Starter code",

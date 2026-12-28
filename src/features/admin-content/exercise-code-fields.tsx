@@ -3,8 +3,9 @@
 import { Play } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import type { UseFormReturn } from "react-hook-form";
+import { useWatch, type UseFormReturn } from "react-hook-form";
 import { ResultsPanel } from "@/features/exercise/results-panel";
+import type { RuntimeKey } from "@/gen/types";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { FieldErrorText } from "@/shared/ui/form-field";
@@ -28,10 +29,15 @@ export function ExerciseCodeFields({
 }) {
   const t = useTranslations("admin");
   const te = useTranslations("exercise");
+  const runtime = useWatch({
+    control: form.control,
+    name: "runtime",
+  }) as RuntimeKey;
   const run = () =>
     void check.run(
       String(form.getValues("solution")),
       String(form.getValues("tests")),
+      runtime,
     );
 
   return (
@@ -40,6 +46,9 @@ export function ExerciseCodeFields({
         <div key={name} className="space-y-1.5">
           <p className="text-sm font-medium">{t(`fields.${name}`)}</p>
           <CodeEditor
+            // The language of the editor is set once, when it is created.
+            key={runtime}
+            language={runtime === "SQL" && name !== "tests" ? "sql" : "js"}
             initialCode={String(form.getValues(name) ?? "")}
             label={t(`fields.${name}`)}
             onRun={run}
@@ -70,7 +79,7 @@ export function ExerciseCodeFields({
       <div role="status">
         {check.result === "broken" && <p>{te("sandboxError")}</p>}
         {check.result && check.result !== "broken" && (
-          <ResultsPanel result={check.result} />
+          <ResultsPanel result={check.result} runtime={runtime} />
         )}
       </div>
     </div>

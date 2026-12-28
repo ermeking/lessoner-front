@@ -58,6 +58,7 @@ export async function ExerciseList({
               exercise={{
                 id: exercise.id,
                 title: exercise.title,
+                runtime: exercise.runtime,
                 starterCode: exercise.starterCode,
                 tests: exercise.tests,
               }}

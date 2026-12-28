@@ -1,9 +1,14 @@
-// Copies tools/harness.js from a checkout of edu-content into the runner:
+// Copies the reference scripts of edu-content into the runner:
 //   pnpm runner:sync ../lessoner-content
-// `harness.js` is the readable copy, `harness-source.ts` is the same text as a string: the runner
+// `<name>.js` is the readable copy, `<name>-source.ts` is the same text as a string: the runner
 // sends it into the sandbox, so it must not go through the bundler.
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+
+const FILES = [
+  { name: "harness", constant: "HARNESS" },
+  { name: "sql-runtime", constant: "SQL_RUNTIME" },
+];
 
 const from = process.argv[2];
 if (!from) {
@@ -12,14 +17,18 @@ if (!from) {
 }
 
 const dir = path.join(import.meta.dirname, "../src/features/runner");
-const original = readFileSync(path.join(from, "tools/harness.js"), "utf8");
-const version = /HARNESS_VERSION = '([^']+)'/.exec(original)?.[1];
-if (!version) throw new Error("No HARNESS_VERSION in harness.js");
+for (const { name, constant } of FILES) {
+  const original = readFileSync(path.join(from, `tools/${name}.js`), "utf8");
+  const version = new RegExp(`${constant}_VERSION = '([^']+)'`).exec(
+    original,
+  )?.[1];
+  if (!version) throw new Error(`No ${constant}_VERSION in ${name}.js`);
 
-const copy = `// COPY of edu-content/tools/harness.js, version ${version}. Do not edit: change it there, then run \`pnpm runner:sync\`.\n${original}`;
-writeFileSync(path.join(dir, "harness.js"), copy);
-writeFileSync(
-  path.join(dir, "harness-source.ts"),
-  `// Generated from harness.js by \`pnpm runner:sync\`. Do not edit.\nexport const HARNESS_VERSION = ${JSON.stringify(version)};\nexport const HARNESS_SOURCE =\n  ${JSON.stringify(copy)};\n`,
-);
-console.log(`harness.js ${version} copied`);
+  const copy = `// COPY of edu-content/tools/${name}.js, version ${version}. Do not edit: change it there, then run \`pnpm runner:sync\`.\n${original}`;
+  writeFileSync(path.join(dir, `${name}.js`), copy);
+  writeFileSync(
+    path.join(dir, `${name}-source.ts`),
+    `// Generated from ${name}.js by \`pnpm runner:sync\`. Do not edit.\nexport const ${constant}_VERSION = ${JSON.stringify(version)};\nexport const ${constant}_SOURCE =\n  ${JSON.stringify(copy)};\n`,
+  );
+  console.log(`${name}.js ${version} copied`);
+}
