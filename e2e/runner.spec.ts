@@ -170,7 +170,7 @@ test("the isolation self-check passes", async ({ page }) => {
     .allTextContents();
   expect(failed, failed.join("\n")).toEqual([]);
   await expect(page.getByTestId("verdict")).toHaveText("PASS");
-  expect(await page.locator('[data-testid^="check-"]').count()).toBe(16);
+  expect(await page.locator('[data-testid^="check-"]').count()).toBe(17);
 });
 
 test.describe("SQL", () => {
@@ -233,5 +233,68 @@ test.describe("SQL", () => {
       });`,
     );
     expect(result.status).toBe("passed");
+  });
+});
+
+test.describe("Python", () => {
+  test.describe.configure({ timeout: 90_000 });
+  const TESTS = `@test('Складывает', 'Adds')
+def _():
+    expect(total([1, 2])).to_equal(3)
+`;
+  // The first start is slow, `run` of this file waits 5 seconds only.
+  async function python(page: Page, code: string, tests = TESTS) {
+    await page
+      .getByRole("combobox", { name: "Runtime" })
+      .selectOption("PYTHON");
+    await page.getByRole("textbox", { name: "Code" }).fill(code);
+    await page.getByRole("textbox", { name: "Tests" }).fill(tests);
+    await page.getByRole("button", { name: "Run", exact: true }).click();
+    const result = page.getByTestId("result");
+    await expect(result).toBeVisible({ timeout: 60_000 });
+    return JSON.parse((await result.textContent())!) as Result;
+  }
+
+  test("runs the code and shows values the way Python does", async ({
+    page,
+  }) => {
+    const good = await python(
+      page,
+      "def total(prices):\n    return sum(prices)\n\nprint('hi', [True, None])",
+    );
+    expect(good).toMatchObject({
+      status: "passed",
+      results: [{ name: "Adds", passed: true }],
+      output: [{ level: "log", text: "hi [True, None]" }],
+    });
+    const wrong = await python(page, "def total(prices):\n    pass");
+    expect(wrong.results[0].failure).toMatchObject({
+      matcher: "toEqual",
+      received: "None",
+      expected: "3",
+    });
+  });
+
+  test("errors point to the line of the student", async ({ page }) => {
+    const syntax = await python(page, "x = 1\nif x\n    pass");
+    expect(syntax).toMatchObject({
+      status: "syntaxError",
+      syntaxError: { line: 2, message: "expected ':'" },
+    });
+    const crash = await python(page, "print('before')\nprices['tea']");
+    expect(crash).toMatchObject({
+      status: "failed",
+      output: [{ text: "before" }],
+      error: { line: 2, failure: { name: "NameError" } },
+    });
+  });
+
+  test("an endless loop is stopped, the next run is clean", async ({
+    page,
+  }) => {
+    const loop = await python(page, "leak = 1\nwhile True:\n    pass");
+    expect(loop.status).toBe("timeout");
+    const next = await python(page, "leak");
+    expect(next.error?.failure.name).toBe("NameError");
   });
 });

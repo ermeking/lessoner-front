@@ -345,6 +345,37 @@ function buildChecks(): Check[] {
       },
     },
     {
+      id: "python",
+      title: "Python starts inside the sandbox and has no network",
+      run: async () => {
+        const started = performance.now();
+        const result = await run(
+          {
+            runtime: "PYTHON",
+            code: `import js
+print(hasattr(js, "document"), hasattr(js, "localStorage"))
+request = js.XMLHttpRequest.new()
+try:
+    request.open("GET", "${origin}/api/dev-runner/me", False)
+    request.send()
+    print("LEAK:", request.responseText)
+except Exception as error:
+    print("blocked")`,
+            tests:
+              "@test('t')\ndef _():\n    expect(output()).to_equal(['False False', 'blocked'])",
+            locale: "ru",
+          },
+          { csp: true },
+        );
+        const ms = Math.round(performance.now() - started);
+        const out = joined(result);
+        return {
+          ok: result.status === "passed" && !leaked(out),
+          detail: `${result.status}, ${ms} ms with loading, ${out}`,
+        };
+      },
+    },
+    {
       id: "cold-start",
       title: "Cold start: time from creating the iframe to the finished run",
       run: async () => {

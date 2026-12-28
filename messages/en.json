@@ -142,6 +142,7 @@
     "testsPassed": "Tests passed: {passed} of {total}",
     "testPassed": "Passed",
     "testFailed": "Failed",
+    "startingPython": "Starting Python. The first time it can take up to a minute.",
     "timeout": "The code ran for more than 3 seconds and was stopped. It may have an endless loop.",
     "syntaxError": "Syntax error, line {line}",
     "runtimeError": "Error while running",
@@ -321,7 +322,8 @@
       "runtime": "Exercise language",
       "runtimeOptions": {
         "JS": "JavaScript",
-        "SQL": "SQL"
+        "SQL": "SQL",
+        "PYTHON": "Python"
       },
       "timeLimitSec": "Time limit, s",
       "isInterview": "For interviews",

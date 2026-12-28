@@ -1,5 +1,6 @@
 import { parseSandboxMessage } from "./messages";
 import { RunnerError, type RunOptions, type RunResult } from "./types";
+import { loadPython } from "./python";
 import { loadSqlite } from "./sqlite";
 import {
   buildSqlWorkerScript,
@@ -14,6 +15,8 @@ import {
 
 export const TIME_LIMIT_MS = 3000;
 const BOOT_LIMIT_MS = 10_000;
+/** Python starts in 1–3 seconds on a computer and longer on a phone. */
+const PYTHON_BOOT_LIMIT_MS = 60_000;
 
 /** Relay inside the iframe: page <-> worker. It only forwards, it never evaluates anything. */
 const IFRAME_SCRIPT = `(function () {
@@ -22,6 +25,7 @@ const IFRAME_SCRIPT = `(function () {
   window.addEventListener('message', function (event) {
     if (event.source !== page) return;
     var data = event.data;
+    if (data && data.type === 'input' && worker) worker.postMessage(data.input);
     if (!data || data.type !== 'run' || typeof data.script !== 'string' || worker) return;
     try {
       worker = new Worker(URL.createObjectURL(new Blob([data.script], { type: 'text/javascript' })));
@@ -74,6 +78,9 @@ export async function runInSandbox(
   if (runtime === "JS") {
     return startSandbox(buildWorkerScript(source, tests, locale), hooks);
   }
+  if (runtime === "PYTHON") {
+    return runPython({ code: source, tests, locale }, hooks);
+  }
   // Loaded before the sandbox starts, so a slow connection does not eat the time limit.
   const { glue, wasm } = await loadSqlite();
   return startSandbox(
@@ -83,10 +90,70 @@ export async function runInSandbox(
   );
 }
 
+type PythonInput = Pick<RunOptions, "code" | "tests" | "locale">;
+type PythonSandbox = {
+  send: (input: PythonInput) => void;
+  result: Promise<RunResult>;
+  discard: () => void;
+};
+
+/** Started in advance: it has not seen any code yet, so every run still gets a new environment. */
+let spare: Promise<PythonSandbox> | undefined;
+
+async function startPython(hooks: SandboxHooks): Promise<PythonSandbox> {
+  const { script, binary } = await loadPython();
+  let send!: PythonSandbox["send"];
+  const input = new Promise<PythonInput>((resolve) => (send = resolve));
+  const abort = new AbortController();
+  const result = startSandbox(
+    // Python reports lines of the student's code itself.
+    {
+      source: script,
+      toStudentLine: (line) => line || null,
+      toSyntaxErrorLine: (line) => line,
+    },
+    hooks,
+    binary,
+    { input, signal: abort.signal },
+  );
+  return { send, result, discard: () => abort.abort() };
+}
+
+/** Starts Python before the student presses the button. Safe to call many times. */
+export function warmUpPython() {
+  if (spare) return;
+  const sandbox = startPython({});
+  spare = sandbox;
+  // It did not start: the next run tries again and reports the problem.
+  sandbox
+    .then(({ result }) => result)
+    .catch(() => {
+      if (spare === sandbox) spare = undefined;
+    });
+}
+
+/** An idle Python takes tens of megabytes of memory: called when the student leaves the exercise. */
+export function releasePython() {
+  spare?.then(({ discard }) => discard()).catch(() => {});
+  spare = undefined;
+}
+
+async function runPython(input: PythonInput, hooks: SandboxHooks) {
+  // The self-check passes hooks and needs a sandbox of its own.
+  const isPlain = Object.keys(hooks).length === 0;
+  const ready = isPlain ? spare : undefined;
+  if (ready) spare = undefined;
+  const sandbox = await (ready ?? startPython(hooks));
+  sandbox.send(input);
+  return sandbox.result;
+}
+
 function startSandbox(
   script: WorkerScript,
   { csp = true, onReady }: SandboxHooks,
-  binary?: ArrayBuffer,
+  binary?: unknown,
+  /** For a worker that starts first and gets the code later. */
+  later?: { input: Promise<PythonInput>; signal: AbortSignal },
 ): Promise<RunResult> {
   return new Promise((resolve, reject) => {
     const iframe = document.createElement("iframe");
@@ -98,6 +165,7 @@ function startSandbox(
     iframe.srcdoc = buildSrcdoc(csp);
 
     let started = false;
+    let loaded = false;
     let timer = setTimeout(
       () => fail("The sandbox did not start"),
       BOOT_LIMIT_MS,
@@ -117,6 +185,16 @@ function startSandbox(
       reject(new RunnerError(message));
     }
 
+    /** From here on the student's code is running. */
+    function startClock() {
+      clearTimeout(timer);
+      timer = setTimeout(() => finish({ status: "timeout" }), TIME_LIMIT_MS);
+    }
+    function post(message: Record<string, unknown>) {
+      // The origin of the sandbox is opaque, so "*" is the only possible target.
+      iframe.contentWindow?.postMessage(message, "*");
+    }
+
     function onMessage(event: MessageEvent) {
       if (event.source !== iframe.contentWindow) return; // only our own sandbox
       const message = parseSandboxMessage(event.data);
@@ -128,15 +206,29 @@ function startSandbox(
           started = true;
           clearTimeout(timer);
           onReady?.(iframe);
-          timer = setTimeout(
-            () => finish({ status: "timeout" }),
-            TIME_LIMIT_MS,
-          );
-          // The origin of the sandbox is opaque, so "*" is the only possible target.
-          iframe.contentWindow?.postMessage(
-            { type: "run", script: script.source, binary },
-            "*",
-          );
+          if (later) {
+            timer = setTimeout(
+              () => fail("Python did not start"),
+              PYTHON_BOOT_LIMIT_MS,
+            );
+          } else {
+            startClock();
+          }
+          post({
+            type: "run",
+            script: script.source,
+            binary,
+          });
+          return;
+        case "loaded":
+          if (loaded || !later) return;
+          loaded = true;
+          clearTimeout(timer);
+          void later.input.then((input) => {
+            if (later.signal.aborted) return;
+            startClock();
+            post({ type: "input", input });
+          });
           return;
         case "done": {
           const { results, output } = message;
@@ -187,11 +279,21 @@ function startSandbox(
             },
           });
           return;
+        case "syntaxError":
+          finish({
+            status: "syntaxError",
+            syntaxError: {
+              line: script.toSyntaxErrorLine(message.line),
+              message: message.message,
+            },
+          });
+          return;
         case "fatal":
           fail(message.message);
       }
     }
 
+    later?.signal.addEventListener("abort", () => fail("Not needed"));
     window.addEventListener("message", onMessage);
     document.body.appendChild(iframe);
   });

@@ -4,8 +4,17 @@ import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { HARNESS_SOURCE, HARNESS_VERSION } from "./harness-source";
 import { parseSandboxMessage } from "./messages";
+import {
+  PYTHON_HARNESS_SOURCE,
+  PYTHON_HARNESS_VERSION,
+} from "./python-harness-source";
 import { SQL_RUNTIME_SOURCE, SQL_RUNTIME_VERSION } from "./sql-runtime-source";
-import { buildSqlWorkerScript, buildWorkerScript } from "./worker-script";
+import {
+  buildPythonWorkerScript,
+  buildSqlWorkerScript,
+  buildWorkerScript,
+  PYODIDE_INFO,
+} from "./worker-script";
 
 describe("harness copy", () => {
   it("the string sent into the sandbox is harness.js itself", () => {
@@ -18,6 +27,32 @@ describe("harness copy", () => {
     const file = readFileSync(path.join(__dirname, "sql-runtime.js"), "utf8");
     expect(SQL_RUNTIME_SOURCE).toBe(file);
     expect(file).toContain(`SQL_RUNTIME_VERSION = '${SQL_RUNTIME_VERSION}'`);
+  });
+});
+
+describe("Python", () => {
+  it("the harness in the sandbox is python_harness.py itself", () => {
+    const file = readFileSync(
+      path.join(__dirname, "python_harness.py"),
+      "utf8",
+    );
+    expect(PYTHON_HARNESS_SOURCE).toBe(file);
+    expect(file).toContain(`HARNESS_VERSION = '${PYTHON_HARNESS_VERSION}'`);
+  });
+
+  // Fails after an update of Pyodide if its files are built in another way.
+  it("the installed Pyodide fits into one script without imports of files", () => {
+    const read = (name: string) =>
+      readFileSync(path.join("node_modules/pyodide", name), "utf8");
+    const script = buildPythonWorkerScript(
+      read("pyodide.mjs"),
+      read("pyodide.asm.mjs"),
+    );
+    // A classic script: `export` and `import.meta` would be syntax errors.
+    expect(() => new vm.Script(script)).not.toThrow();
+    const lock = JSON.parse(read("pyodide-lock.json")) as { info: unknown };
+    expect(lock.info).toEqual(PYODIDE_INFO);
+    expect(() => buildPythonWorkerScript("", "")).toThrow(/Pyodide/);
   });
 });
 

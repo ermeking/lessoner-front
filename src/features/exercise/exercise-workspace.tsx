@@ -3,7 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { CircleCheck, Lightbulb, Play, RotateCcw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   learningGetLessonStateQueryKey,
   useLearningGetLessonState,
@@ -15,12 +15,17 @@ import type {
   ExerciseStateResponseDto,
   LessonStateResponseDto,
 } from "@/gen/types";
-import { runExercise } from "@/features/runner/run-exercise";
+import {
+  releasePython,
+  runExercise,
+  warmUpPython,
+} from "@/features/runner/run-exercise";
 import type { RunResult } from "@/features/runner/types";
 import { Button } from "@/shared/ui/button";
 import { CodeEditor } from "@/shared/ui/code-editor";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { loadDraft, saveDraft } from "./draft";
+import { EDITOR_LANGUAGE } from "./editor-language";
 import { LoginNotice } from "./login-notice";
 import {
   type BlockingLesson,
@@ -133,6 +138,9 @@ function Workspace({
       openHint.mutate({ path: { id: exercise.id }, body: { level } });
   }
 
+  const isPython = exercise.runtime === "PYTHON";
+  useEffect(() => (isPython ? releasePython : undefined), [isPython]);
+
   async function run() {
     if (running) return;
     setRunning(true);
@@ -164,6 +172,7 @@ function Workspace({
       setBroken(true);
     } finally {
       setRunning(false);
+      if (isPython) warmUpPython(); // the next run starts at once
     }
   }
 
@@ -175,14 +184,17 @@ function Workspace({
           {t("solved")}
         </p>
       )}
-      <CodeEditor
-        key={editorKey}
-        initialCode={code}
-        label={t("editorLabel", { title: exercise.title })}
-        language={exercise.runtime === "SQL" ? "sql" : "js"}
-        onChange={change}
-        onRun={run}
-      />
+      {/* Python starts slowly: begin as soon as the student is about to write. */}
+      <div onFocus={isPython ? warmUpPython : undefined}>
+        <CodeEditor
+          key={editorKey}
+          initialCode={code}
+          label={t("editorLabel", { title: exercise.title })}
+          language={EDITOR_LANGUAGE[exercise.runtime]}
+          onChange={change}
+          onRun={run}
+        />
+      </div>
 
       <div className="flex flex-wrap gap-2">
         <Button
@@ -213,6 +225,7 @@ function Workspace({
       </div>
 
       <div role="status">
+        {running && isPython && !result && <p>{t("startingPython")}</p>}
         {broken && <p>{t("sandboxError")}</p>}
         {result && <ResultsPanel result={result} runtime={exercise.runtime} />}
       </div>
