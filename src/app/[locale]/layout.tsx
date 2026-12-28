@@ -40,12 +40,15 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo" });
+  const tc = await getTranslations({ locale, namespace: "common" });
+  const brand = tc("brand");
 
   return {
     metadataBase: getSiteUrl(),
+    applicationName: brand,
     title: {
       default: t("defaultTitle"),
-      template: `%s — ${t("defaultTitle")}`,
+      template: `%s — ${brand}`,
     },
     description: t("defaultDescription"),
   };

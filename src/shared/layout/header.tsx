@@ -1,8 +1,9 @@
-import { BookOpen, Mountain } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AccountMenu } from "@/features/auth/account-menu";
 import { LocaleSwitcher } from "@/shared/ui/locale-switcher";
+import { Logo } from "@/shared/ui/logo";
 import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
 export async function Header() {
@@ -15,10 +16,10 @@ export async function Header() {
         <Link
           href="/"
           aria-label={t("home")}
-          className="text-foreground font-heading flex min-h-11 min-w-11 items-center justify-center gap-2 text-xl font-extrabold tracking-tight"
+          className="text-foreground flex min-h-11 min-w-11 items-center gap-3"
         >
-          <Mountain className="size-6" aria-hidden />
-          <span className="hidden sm:inline">{tc("brand")}</span>
+          <Logo className="h-5 sm:h-7" />
+          <span className="caption hidden md:inline">{tc("brandSuffix")}</span>
         </Link>
         <nav aria-label={t("catalog")} className="flex flex-1 sm:pl-4">
           <Link
