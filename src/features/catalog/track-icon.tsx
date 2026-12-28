@@ -1,10 +1,19 @@
-import { BookOpen, Code, Compass, type LucideIcon } from "lucide-react";
+import {
+  BookOpen,
+  Code,
+  Compass,
+  Database,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 
 // `Track.icon` is a free-form string set in the admin; unknown values fall back to a book.
 const ICONS: Record<string, LucideIcon> = {
   code: Code,
   book: BookOpen,
   compass: Compass,
+  sparkles: Sparkles,
+  database: Database,
 };
 
 export function TrackIcon({
