@@ -22,7 +22,7 @@ export async function Breadcrumbs({ course, module, lessonTitle }: Props) {
   return (
     <nav
       aria-label={t("breadcrumbs")}
-      className="text-muted-foreground text-sm"
+      className="text-muted-foreground font-mono text-xs"
     >
       <ol className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
         {items.map((item, index) => {

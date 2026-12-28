@@ -10,16 +10,19 @@ export function CourseProgram({ course }: { course: CourseDetailDto }) {
   const tc = useTranslations("common");
 
   return (
-    <div className="space-y-6">
-      {course.modules.map((module) => (
+    <div className="space-y-8">
+      {course.modules.map((module, index) => (
         <section key={module.slug} aria-labelledby={`module-${module.slug}`}>
           <h3
             id={`module-${module.slug}`}
-            className="mb-2 text-lg font-semibold text-balance"
+            className="mb-2 flex items-baseline gap-3 text-lg font-semibold text-balance"
           >
+            <span className="caption">
+              {String(index + 1).padStart(2, "0")}
+            </span>
             {module.title}
           </h3>
-          <ol className="divide-border border-border bg-card divide-y overflow-hidden rounded-xl border">
+          <ol className="divide-border border-border divide-y border-y">
             {module.lessons.map((lesson) => {
               // Guests get `state: null`; a locked padlock is still shown for paid lessons they cannot open.
               const state =
@@ -29,7 +32,7 @@ export function CourseProgram({ course }: { course: CourseDetailDto }) {
                 <li key={lesson.slug}>
                   <Link
                     href={`/courses/${course.slug}/${lesson.slug}`}
-                    className="hover:bg-muted focus-visible:bg-muted flex min-h-11 items-center gap-3 px-4 py-3 transition-colors focus-visible:outline-none"
+                    className="hover:bg-muted focus-visible:bg-muted flex min-h-11 items-center gap-3 px-1 py-3 focus-visible:outline-none"
                   >
                     <span className="flex shrink-0 items-center">
                       <LessonStateIcon state={state} />
@@ -44,7 +47,7 @@ export function CourseProgram({ course }: { course: CourseDetailDto }) {
                       )}
                     </span>
                     {lesson.minutes !== null && (
-                      <span className="text-muted-foreground shrink-0 text-sm">
+                      <span className="text-muted-foreground shrink-0 font-mono text-xs">
                         {tc("minutes", { minutes: lesson.minutes })}
                       </span>
                     )}

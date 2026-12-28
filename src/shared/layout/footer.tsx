@@ -9,8 +9,8 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-border border-t">
-      <div className="text-muted-foreground mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6 text-sm">
+    <footer className="border-line border-t">
+      <div className="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm md:flex-row md:items-end md:justify-between">
         <nav aria-label={tn("footerLabel")}>
           <ul className="-mx-2 flex flex-wrap gap-x-1">
             {STATIC_PAGES.map((slug) => (
@@ -20,7 +20,7 @@ export async function Footer() {
                 <Link
                   href={`/${slug}`}
                   prefetch={false}
-                  className="hover:bg-muted hover:text-foreground flex min-h-11 items-center rounded-md px-2 transition-colors"
+                  className="hover:text-foreground flex min-h-11 items-center px-2 underline-offset-4 hover:underline"
                 >
                   {tp(`${slug}.title`)}
                 </Link>
@@ -28,7 +28,7 @@ export async function Footer() {
             ))}
           </ul>
         </nav>
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 font-mono text-xs md:text-right">
           <p>{t("tagline")}</p>
           <p>{t("footerCopyright", { year })}</p>
         </div>

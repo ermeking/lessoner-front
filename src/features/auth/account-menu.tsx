@@ -42,7 +42,11 @@ export function AccountMenu() {
   if (me === undefined) return <div className="ml-1 size-11" aria-hidden />;
   if (me === null) {
     return (
-      <Button asChild size="sm" className="ml-1 min-h-11">
+      <Button
+        asChild
+        size="sm"
+        className="bg-foreground text-background hover:bg-foreground/85 ml-1 min-h-11 sm:px-4"
+      >
         <Link href="/login">{t("login")}</Link>
       </Button>
     );

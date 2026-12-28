@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import type { LessonLinkDto } from "@/gen/types";
 
 const linkClass =
-  "flex min-h-11 flex-1 flex-col justify-center gap-0.5 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
+  "flex min-h-11 flex-1 flex-col justify-center gap-1 border-y border-line px-1 py-4 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
 
 export async function LessonNav({
   courseSlug,
@@ -29,11 +29,13 @@ export async function LessonNav({
           rel="prev"
           className={linkClass}
         >
-          <span className="text-muted-foreground flex items-center gap-1 text-xs">
+          <span className="caption flex items-center gap-1">
             <ChevronLeft className="size-3.5" aria-hidden />
             {t("prev")}
           </span>
-          <span className="font-medium text-balance">{prev.title}</span>
+          <span className="font-heading text-xl font-bold text-balance">
+            {prev.title}
+          </span>
         </Link>
       ) : (
         <span className="hidden flex-1 sm:block" />
@@ -44,11 +46,13 @@ export async function LessonNav({
           rel="next"
           className={`${linkClass} sm:text-right`}
         >
-          <span className="text-muted-foreground flex items-center gap-1 text-xs sm:justify-end">
+          <span className="caption flex items-center gap-1 sm:justify-end">
             {t("next")}
             <ChevronRight className="size-3.5" aria-hidden />
           </span>
-          <span className="font-medium text-balance">{next.title}</span>
+          <span className="font-heading text-xl font-bold text-balance">
+            {next.title}
+          </span>
         </Link>
       ) : (
         <span className="hidden flex-1 sm:block" />
