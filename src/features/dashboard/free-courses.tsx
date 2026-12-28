@@ -19,7 +19,7 @@ export async function FreeCourses({ locale }: { locale: AppLocale }) {
   );
   if (courses.size === 0) return null;
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="border-border border-b">
       {[...courses.values()].slice(0, LIMIT).map((course) => (
         <li key={course.slug}>
           <CourseCard course={course} />

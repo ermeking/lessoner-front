@@ -46,6 +46,23 @@ export const getTrackServer = cache(
   },
 );
 
+/** The outline of a course for public pages (the home page): no cookie, so no lesson states. */
+export const getCourseOutlineServer = cache(
+  async (slug: string, locale: AppLocale): Promise<CourseDetailDto | null> => {
+    try {
+      const { data } = await catalogGetCourse({
+        path: { slug },
+        query: { locale },
+        ...publicFetch,
+      });
+      return data;
+    } catch (error) {
+      if (isApiError(error) && error.status === 404) return null;
+      throw error;
+    }
+  },
+);
+
 /** Dynamic pages: the session cookie is forwarded, so lesson states come back for the visitor. */
 export const getCourseServer = cache(
   async (slug: string, locale: AppLocale): Promise<CourseDetailDto | null> => {

@@ -19,9 +19,7 @@ export function CourseOutline({
     <nav aria-label={course.title} className="space-y-5 text-sm">
       {course.modules.map((module) => (
         <section key={module.slug}>
-          <h3 className="mb-1 px-2 font-semibold text-balance">
-            {module.title}
-          </h3>
+          <h3 className="caption mb-1 px-2 text-balance">{module.title}</h3>
           <ol>
             {module.lessons.map((lesson) => {
               const current = lesson.slug === currentLessonSlug;
@@ -34,9 +32,10 @@ export function CourseOutline({
                     href={`/courses/${course.slug}/${lesson.slug}`}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "hover:bg-muted focus-visible:ring-ring/50 flex min-h-11 items-center gap-2 rounded-md px-2 py-2 transition-colors focus-visible:ring-3 focus-visible:outline-none",
-                      current &&
-                        "bg-secondary text-secondary-foreground font-medium",
+                      "hover:bg-muted focus-visible:ring-ring/50 flex min-h-11 items-center gap-2 border-l-[3px] px-2 py-2 focus-visible:ring-3 focus-visible:outline-none",
+                      current
+                        ? "border-primary font-semibold"
+                        : "border-transparent",
                     )}
                   >
                     <span className="flex shrink-0 items-center">

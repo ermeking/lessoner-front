@@ -9,7 +9,7 @@ export function AuthCard({
 }) {
   return (
     <div className="mx-auto w-full max-w-sm space-y-6 px-4 py-10 md:py-16">
-      <h1 className="text-2xl font-semibold tracking-tight text-balance">
+      <h1 className="text-3xl font-extrabold tracking-tight text-balance md:text-4xl">
         {title}
       </h1>
       {children}

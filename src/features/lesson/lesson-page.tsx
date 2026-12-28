@@ -22,7 +22,7 @@ export async function LessonPage({
   );
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 md:py-10 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10">
+    <div className="mx-auto max-w-6xl px-4 py-6 md:py-10 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">
       <aside className="hidden lg:block">
         <div className="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto pr-2">
           {outline}
@@ -39,16 +39,19 @@ export async function LessonPage({
           <OutlineSheet>{outline}</OutlineSheet>
         </div>
 
-        <header className="mt-6 space-y-3">
-          <p className="text-muted-foreground text-sm">{lesson.module.title}</p>
-          <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+        <header className="border-line mt-6 space-y-3 border-b pb-6">
+          <p className="caption">
+            {lesson.module.title}
+            {lesson.minutes !== null && (
+              <>
+                {" · "}
+                {tc("minutes", { minutes: lesson.minutes })}
+              </>
+            )}
+          </p>
+          <h1 className="text-3xl leading-tight font-extrabold tracking-tight text-balance md:text-5xl">
             {lesson.title}
           </h1>
-          {lesson.minutes !== null && (
-            <p className="text-muted-foreground text-sm">
-              {tc("minutes", { minutes: lesson.minutes })}
-            </p>
-          )}
           {lesson.isFallback && <TranslationPending />}
         </header>
 

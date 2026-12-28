@@ -19,7 +19,7 @@ export function TranslationPending({
     return (
       <span
         className={cn(
-          "bg-secondary text-secondary-foreground inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
+          "border-border text-muted-foreground inline-flex w-fit items-center rounded-sm border px-2 py-0.5 font-mono text-xs",
           className,
         )}
       >

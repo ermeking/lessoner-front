@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Onest, Rubik } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -12,14 +12,20 @@ import { QueryProvider } from "@/lib/api/query-provider";
 import { getSiteUrl } from "@/shared/lib/seo";
 import "../globals.css";
 
-const notoSans = Noto_Sans({
+// Kyrgyz letters (ө, ү, ң) live in cyrillic-ext; captions are set in the mono face, so it needs them too.
+const onest = Onest({
   variable: "--font-sans",
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+});
+
+const rubik = Rubik({
+  variable: "--font-display",
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
 });
 
 export function generateStaticParams() {
@@ -57,7 +63,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      className={`${notoSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${onest.variable} ${rubik.variable} ${jetbrainsMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
