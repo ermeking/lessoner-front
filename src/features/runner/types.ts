@@ -1,4 +1,5 @@
 import type { Locale } from "next-intl";
+import type { RuntimeKey } from "@/gen/types";
 
 /** Why a test failed. Data, not a sentence: the interface builds the text in its own language. */
 export type TestFailure =
@@ -37,6 +38,8 @@ export type RunOptions = {
   code: string;
   tests: string;
   locale: Locale;
+  /** JavaScript by default. */
+  runtime?: RuntimeKey;
 };
 
 /** The sandbox itself did not work (an old browser, a strict CSP). It says nothing about the code. */

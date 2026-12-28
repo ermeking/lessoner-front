@@ -326,6 +326,25 @@ function buildChecks(): Check[] {
       },
     },
     {
+      id: "sqlite",
+      title: "SQL: SQLite starts inside the sandbox and runs the query",
+      run: async () => {
+        const started = performance.now();
+        const result = await run({
+          runtime: "SQL",
+          code: "SELECT id FROM t",
+          tests:
+            "database('CREATE TABLE t (id); INSERT INTO t VALUES (7)'); test({ ru: 't' }, () => expect(rows()).toEqual([[7]]));",
+          locale: "ru",
+        });
+        const ms = Math.round(performance.now() - started);
+        return {
+          ok: result.status === "passed",
+          detail: `${result.status}, ${ms} ms with loading ${joined(result)}`,
+        };
+      },
+    },
+    {
       id: "cold-start",
       title: "Cold start: time from creating the iframe to the finished run",
       run: async () => {

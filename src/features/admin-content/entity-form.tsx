@@ -16,6 +16,7 @@ import {
   FieldErrorText,
   FormField,
 } from "@/shared/ui/form-field";
+import type { RuntimeKey } from "@/gen/types";
 import { fieldClass } from "@/shared/ui/input";
 import type { Entity } from "./entities";
 import { ENTITY_API, type Values } from "./entity-api";
@@ -32,7 +33,7 @@ type Field =
       empty: null | 0 | undefined;
     }
   | { name: "isPublished" | "isPreview" | "isInterview"; type: "checkbox" }
-  | { name: "level" | "access"; type: "select"; options: string[] };
+  | { name: "level" | "access" | "runtime"; type: "select"; options: string[] };
 
 const SLUG: Field = { name: "slug", type: "slug" };
 
@@ -59,12 +60,13 @@ const FIELDS: Record<Entity, Field[]> = {
   ],
   exercises: [
     SLUG,
+    { name: "runtime", type: "select", options: ["JS", "SQL"] },
     { name: "timeLimitSec", type: "number", empty: null },
     { name: "isInterview", type: "checkbox" },
   ],
 };
 
-const CODE = ["starterCode", "solution", "tests"];
+const CODE = ["runtime", "starterCode", "solution", "tests"];
 
 const EMPTY: Record<Entity, Values> = {
   tracks: { slug: "", icon: null, position: undefined, isPublished: false },
@@ -80,6 +82,7 @@ const EMPTY: Record<Entity, Values> = {
   lessons: { slug: "", minutes: null, isPreview: false },
   exercises: {
     slug: "",
+    runtime: "JS",
     timeLimitSec: null,
     isInterview: false,
     starterCode: "",
@@ -150,6 +153,7 @@ export function EntityForm({
       const passed = await check.run(
         String(form.getValues("solution")),
         String(form.getValues("tests")),
+        form.getValues("runtime") as RuntimeKey,
       );
       // A broken exercise is saved only on purpose.
       if (!passed) return setPendingSave(body);

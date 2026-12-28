@@ -1,11 +1,18 @@
 import { Check, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { RuntimeKey } from "@/gen/types";
 import type { RunResult, TestFailure } from "@/features/runner/types";
 import { cn } from "@/shared/lib/utils";
 import { failureMessage } from "./failure-message";
 
 /** What the last run gave: the verdict, the tests one by one, errors and the console. */
-export function ResultsPanel({ result }: { result: RunResult }) {
+export function ResultsPanel({
+  result,
+  runtime = "JS",
+}: {
+  result: RunResult;
+  runtime?: RuntimeKey;
+}) {
   const t = useTranslations("exercise");
   const passedCount = result.results.filter((test) => test.passed).length;
   const passed = result.status === "passed";
@@ -87,7 +94,13 @@ export function ResultsPanel({ result }: { result: RunResult }) {
           </h4>
           <pre
             tabIndex={0}
-            className="bg-muted max-h-64 overflow-auto rounded-lg p-3 font-mono text-sm break-words whitespace-pre-wrap"
+            className={cn(
+              "bg-muted max-h-64 overflow-auto rounded-lg p-3 font-mono text-sm",
+              // A result of a query is a table: it scrolls sideways instead of breaking its lines.
+              runtime === "SQL"
+                ? "whitespace-pre"
+                : "break-words whitespace-pre-wrap",
+            )}
           >
             {result.output.map((entry, index) => (
               <span

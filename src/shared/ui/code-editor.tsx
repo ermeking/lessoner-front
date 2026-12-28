@@ -4,6 +4,7 @@ import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { javascript } from "@codemirror/lang-javascript";
 import { markdown } from "@codemirror/lang-markdown";
+import { sql } from "@codemirror/lang-sql";
 import {
   bracketMatching,
   indentOnInput,
@@ -46,6 +47,12 @@ const theme = EditorView.theme({
   },
 });
 
+const LANGUAGES = {
+  js: () => javascript(),
+  sql: () => sql(),
+  markdown: () => [markdown(), EditorView.lineWrapping],
+};
+
 /**
  * Uncontrolled: `initialCode` is read once. To replace the text, give the component a new `key`.
  * Tab is not captured, so a keyboard user can always leave the editor.
@@ -60,7 +67,7 @@ export function CodeEditor({
   initialCode: string;
   label: string;
   /** Markdown wraps long lines. */
-  language?: "js" | "markdown";
+  language?: "js" | "sql" | "markdown";
   onChange: (code: string) => void;
   /** Ctrl/Cmd+Enter. */
   onRun?: () => void;
@@ -100,9 +107,7 @@ export function CodeEditor({
             ...defaultKeymap,
             ...historyKeymap,
           ]),
-          language === "js"
-            ? javascript()
-            : [markdown(), EditorView.lineWrapping],
+          LANGUAGES[language](),
           syntaxHighlighting(classHighlighter),
           theme,
           EditorView.contentAttributes.of({

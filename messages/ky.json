@@ -307,6 +307,11 @@
       "coverUrl": "Мукабанын дареги",
       "minutes": "Сабактын убактысы, мүн.",
       "isPreview": "Сатып албай ачык",
+      "runtime": "Тапшырманын тили",
+      "runtimeOptions": {
+        "JS": "JavaScript",
+        "SQL": "SQL"
+      },
       "timeLimitSec": "Убакыт чеги, с",
       "isInterview": "Маектешүү үчүн",
       "starterCode": "Баштапкы код",

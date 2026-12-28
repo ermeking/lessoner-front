@@ -33,7 +33,7 @@ import { useProgressUpdate } from "./use-progress-update";
 
 export type WorkspaceExercise = Pick<
   ExerciseDto,
-  "id" | "title" | "starterCode" | "tests"
+  "id" | "title" | "runtime" | "starterCode" | "tests"
 >;
 
 type Props = {
@@ -139,7 +139,12 @@ function Workspace({
     setBroken(false);
     submit.reset();
     try {
-      const run = await runExercise({ code, tests: exercise.tests, locale });
+      const run = await runExercise({
+        code,
+        tests: exercise.tests,
+        locale,
+        runtime: exercise.runtime,
+      });
       setResult(run);
       // Every check is saved, the failed ones too: they show which exercises are hard.
       if (!isGuest) {
@@ -174,6 +179,7 @@ function Workspace({
         key={editorKey}
         initialCode={code}
         label={t("editorLabel", { title: exercise.title })}
+        language={exercise.runtime === "SQL" ? "sql" : "js"}
         onChange={change}
         onRun={run}
       />
@@ -208,7 +214,7 @@ function Workspace({
 
       <div role="status">
         {broken && <p>{t("sandboxError")}</p>}
-        {result && <ResultsPanel result={result} />}
+        {result && <ResultsPanel result={result} runtime={exercise.runtime} />}
       </div>
 
       {isGuest && result && <LoginNotice />}
