@@ -4,9 +4,11 @@ import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { javascript } from "@codemirror/lang-javascript";
 import { markdown } from "@codemirror/lang-markdown";
+import { python } from "@codemirror/lang-python";
 import { sql } from "@codemirror/lang-sql";
 import {
   bracketMatching,
+  indentUnit,
   indentOnInput,
   syntaxHighlighting,
 } from "@codemirror/language";
@@ -47,9 +49,13 @@ const theme = EditorView.theme({
   },
 });
 
+export type EditorLanguage = keyof typeof LANGUAGES;
+
 const LANGUAGES = {
   js: () => javascript(),
   sql: () => sql(),
+  // Four spaces is the standard of the language.
+  python: () => [python(), indentUnit.of("    ")],
   markdown: () => [markdown(), EditorView.lineWrapping],
 };
 
@@ -67,7 +73,7 @@ export function CodeEditor({
   initialCode: string;
   label: string;
   /** Markdown wraps long lines. */
-  language?: "js" | "sql" | "markdown";
+  language?: EditorLanguage;
   onChange: (code: string) => void;
   /** Ctrl/Cmd+Enter. */
   onRun?: () => void;

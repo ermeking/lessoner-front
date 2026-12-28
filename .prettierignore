@@ -10,3 +10,4 @@ src/features/runner/harness.js
 src/features/runner/harness-source.ts
 src/features/runner/sql-runtime.js
 src/features/runner/sql-runtime-source.ts
+src/features/runner/python-harness-source.ts

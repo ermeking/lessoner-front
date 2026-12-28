@@ -4,6 +4,7 @@ import { Play } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useWatch, type UseFormReturn } from "react-hook-form";
+import { EDITOR_LANGUAGE } from "@/features/exercise/editor-language";
 import { ResultsPanel } from "@/features/exercise/results-panel";
 import type { RuntimeKey } from "@/gen/types";
 import { Button } from "@/shared/ui/button";
@@ -48,7 +49,11 @@ export function ExerciseCodeFields({
           <CodeEditor
             // The language of the editor is set once, when it is created.
             key={runtime}
-            language={runtime === "SQL" && name !== "tests" ? "sql" : "js"}
+            language={
+              runtime === "SQL" && name === "tests"
+                ? "js"
+                : EDITOR_LANGUAGE[runtime]
+            }
             initialCode={String(form.getValues(name) ?? "")}
             label={t(`fields.${name}`)}
             onRun={run}

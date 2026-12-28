@@ -131,6 +131,7 @@
     "testsPassed": "Пройдено тестов: {passed} из {total}",
     "testPassed": "Пройден",
     "testFailed": "Не пройден",
+    "startingPython": "Запускаем Python. В первый раз это может занять до минуты.",
     "timeout": "Код выполнялся дольше 3 секунд и был остановлен. Возможно, в нём бесконечный цикл.",
     "syntaxError": "Ошибка синтаксиса, строка {line}",
     "runtimeError": "Ошибка при выполнении",
@@ -310,7 +311,8 @@
       "runtime": "Язык задания",
       "runtimeOptions": {
         "JS": "JavaScript",
-        "SQL": "SQL"
+        "SQL": "SQL",
+        "PYTHON": "Python"
       },
       "timeLimitSec": "Лимит времени, с",
       "isInterview": "Для собеседований",

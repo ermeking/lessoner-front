@@ -131,6 +131,7 @@
     "testsPassed": "Өткөн тесттер: {total} ичинен {passed}",
     "testPassed": "Өттү",
     "testFailed": "Өткөн жок",
+    "startingPython": "Python иштеп баштап жатат. Биринчи жолу бир мүнөткө чейин созулушу мүмкүн.",
     "timeout": "Код 3 секунддан ашык иштеп, токтотулду. Балким, анда чексиз цикл бар.",
     "syntaxError": "Синтаксис катасы, {line}-сап",
     "runtimeError": "Аткаруу учурундагы ката",
@@ -310,7 +311,8 @@
       "runtime": "Тапшырманын тили",
       "runtimeOptions": {
         "JS": "JavaScript",
-        "SQL": "SQL"
+        "SQL": "SQL",
+        "PYTHON": "Python"
       },
       "timeLimitSec": "Убакыт чеги, с",
       "isInterview": "Маектешүү үчүн",

@@ -55,6 +55,7 @@ export function PlaygroundClient() {
         >
           <option>{"JS"}</option>
           <option>{"SQL"}</option>
+          <option>{"PYTHON"}</option>
         </select>
       </label>
       <label className="block space-y-1 text-sm">

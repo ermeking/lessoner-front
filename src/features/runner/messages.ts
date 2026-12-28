@@ -2,9 +2,13 @@ import type { OutputEntry, TestFailure, TestResult } from "./types";
 
 export type SandboxMessage =
   | { type: "ready" }
+  /** Python has started and waits for the code. */
+  | { type: "loaded" }
   | { type: "fatal"; message: string }
   /** The worker script did not even start: a syntax error. */
   | { type: "workerError"; message: string; line: number }
+  /** Python found it itself, `line` is already the student's. */
+  | { type: "syntaxError"; message: string; line: number }
   | {
       type: "crash";
       failure: TestFailure;
@@ -73,10 +77,14 @@ export function parseSandboxMessage(data: unknown): SandboxMessage | null {
   switch (data.type) {
     case "ready":
       return { type: "ready" };
+    case "loaded":
+      return { type: "loaded" };
     case "fatal":
       return { type: "fatal", message: text(data.message) };
     case "workerError":
       return { type: "workerError", message: text(data.message), line };
+    case "syntaxError":
+      return { type: "syntaxError", message: text(data.message), line };
     case "crash":
       return {
         type: "crash",

@@ -1,13 +1,14 @@
 // Copies the reference scripts of edu-content into the runner:
 //   pnpm runner:sync ../lessoner-content
-// `<name>.js` is the readable copy, `<name>-source.ts` is the same text as a string: the runner
+// Each file is copied as it is, to be read, and as a string in `<name>-source.ts`: the runner
 // sends it into the sandbox, so it must not go through the bundler.
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const FILES = [
-  { name: "harness", constant: "HARNESS" },
-  { name: "sql-runtime", constant: "SQL_RUNTIME" },
+  { file: "harness.js", constant: "HARNESS", comment: "//" },
+  { file: "sql-runtime.js", constant: "SQL_RUNTIME", comment: "//" },
+  { file: "python_harness.py", constant: "PYTHON_HARNESS", comment: "#" },
 ];
 
 const from = process.argv[2];
@@ -17,18 +18,16 @@ if (!from) {
 }
 
 const dir = path.join(import.meta.dirname, "../src/features/runner");
-for (const { name, constant } of FILES) {
-  const original = readFileSync(path.join(from, `tools/${name}.js`), "utf8");
-  const version = new RegExp(`${constant}_VERSION = '([^']+)'`).exec(
-    original,
-  )?.[1];
-  if (!version) throw new Error(`No ${constant}_VERSION in ${name}.js`);
+for (const { file, constant, comment } of FILES) {
+  const original = readFileSync(path.join(from, `tools/${file}`), "utf8");
+  const version = /_VERSION = '([^']+)'/.exec(original)?.[1];
+  if (!version) throw new Error(`No version in ${file}`);
 
-  const copy = `// COPY of edu-content/tools/${name}.js, version ${version}. Do not edit: change it there, then run \`pnpm runner:sync\`.\n${original}`;
-  writeFileSync(path.join(dir, `${name}.js`), copy);
+  const copy = `${comment} COPY of edu-content/tools/${file}, version ${version}. Do not edit: change it there, then run \`pnpm runner:sync\`.\n${original}`;
+  writeFileSync(path.join(dir, file), copy);
   writeFileSync(
-    path.join(dir, `${name}-source.ts`),
-    `// Generated from ${name}.js by \`pnpm runner:sync\`. Do not edit.\nexport const ${constant}_VERSION = ${JSON.stringify(version)};\nexport const ${constant}_SOURCE =\n  ${JSON.stringify(copy)};\n`,
+    path.join(dir, `${file.replace(/\.\w+$/, "").replace("_", "-")}-source.ts`),
+    `// Generated from ${file} by \`pnpm runner:sync\`. Do not edit.\nexport const ${constant}_VERSION = ${JSON.stringify(version)};\nexport const ${constant}_SOURCE =\n  ${JSON.stringify(copy)};\n`,
   );
-  console.log(`${name}.js ${version} copied`);
+  console.log(`${file} ${version} copied`);
 }
