@@ -1,13 +1,14 @@
 {
   "common": {
     "tagline": "Платформа для изучения программирования",
-    "footerCopyright": "© {year}",
+    "footerCopyright": "© {year} GTO Dev Academy",
     "translationPending": "Перевод готовится",
     "translationPendingHint": "Пока показан текст на русском.",
     "minutes": "{minutes} мин",
     "retry": "Повторить",
     "backHome": "На главную",
-    "brand": "Lessonner"
+    "brand": "GTO Dev Academy",
+    "brandSuffix": "Dev Academy"
   },
   "nav": {
     "home": "Главная",
@@ -26,7 +27,7 @@
     "logout": "Выйти"
   },
   "seo": {
-    "defaultTitle": "Учебник по программированию",
+    "defaultTitle": "GTO Dev Academy — учебник по программированию",
     "defaultDescription": "Доступная текстовая платформа для изучения программирования с практикой и автопроверкой кода.",
     "catalogTitle": "Каталог направлений",
     "catalogDescription": "Направления и курсы по программированию: от нуля до middle."

@@ -1,13 +1,14 @@
 {
   "common": {
     "tagline": "Программалоону үйрөнүү платформасы",
-    "footerCopyright": "© {year}",
+    "footerCopyright": "© {year} GTO Dev Academy",
     "translationPending": "Котормо даярдалууда",
     "translationPendingHint": "Азырынча орусча текст көрсөтүлүп жатат.",
     "minutes": "{minutes} мүн.",
     "retry": "Кайра аракет кылуу",
     "backHome": "Башкы бетке",
-    "brand": "Lessonner"
+    "brand": "GTO Dev Academy",
+    "brandSuffix": "Dev Academy"
   },
   "nav": {
     "home": "Башкы бет",
@@ -26,7 +27,7 @@
     "logout": "Чыгуу"
   },
   "seo": {
-    "defaultTitle": "Программалоо боюнча окуу китеби",
+    "defaultTitle": "GTO Dev Academy — программалоо боюнча окуу китеби",
     "defaultDescription": "Программалоону практика жана коддун автоматтык текшерүүсү менен үйрөтүүчү жеткиликтүү тексттик платформа.",
     "catalogTitle": "Багыттардын каталогу",
     "catalogDescription": "Программалоо боюнча багыттар жана курстар: нөлдөн middle денгээлине чейин."

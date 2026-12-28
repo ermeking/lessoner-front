@@ -1,4 +1,4 @@
-This is a programming textbook in the form of a text platform: short lessons, practice with automatic code checking and a clear path from zero to middle and beyond. The first track is Frontend with JavaScript.
+GTO Dev Academy is a programming textbook in the form of a text platform: short lessons, practice with automatic code checking and a clear path from zero to middle and beyond. The first track is Frontend with JavaScript.
 
 ## How learning works
 

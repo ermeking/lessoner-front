@@ -1,13 +1,14 @@
 {
   "common": {
     "tagline": "A platform for learning programming",
-    "footerCopyright": "© {year}",
+    "footerCopyright": "© {year} GTO Dev Academy",
     "translationPending": "Translation in progress",
     "translationPendingHint": "The Russian text is shown for now.",
     "minutes": "{minutes} min",
     "retry": "Try again",
     "backHome": "Back to home",
-    "brand": "Lessonner"
+    "brand": "GTO Dev Academy",
+    "brandSuffix": "Dev Academy"
   },
   "nav": {
     "home": "Home",
@@ -26,7 +27,7 @@
     "logout": "Log out"
   },
   "seo": {
-    "defaultTitle": "A textbook for learning programming",
+    "defaultTitle": "GTO Dev Academy — a textbook for learning programming",
     "defaultDescription": "An accessible, text-based platform for learning programming with practice and automated code checks.",
     "catalogTitle": "Track catalog",
     "catalogDescription": "Programming tracks and courses: from zero to middle level."
