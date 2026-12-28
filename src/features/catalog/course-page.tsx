@@ -10,27 +10,30 @@ import { TranslationPending } from "./translation-pending";
 
 export async function CoursePage({ course }: { course: CourseDetailDto }) {
   const t = await getTranslations("catalog");
+  const tn = await getTranslations("nav");
   const start = pickStartLesson(course);
   const preview = pickPreviewLesson(course);
   const needsPurchase = course.access === "PAID" && !course.hasAccess;
-  const buttonClass = "min-h-11 px-5 text-base";
+  const buttonClass = "min-h-12 px-6 text-base";
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 md:py-12">
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="border-border rounded-full border px-2.5 py-0.5 text-xs font-medium">
-            {t(`level.${course.level}`)}
-          </span>
+    <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
+      <header className="flex max-w-4xl flex-col items-start gap-4">
+        <p className="caption flex flex-wrap items-center gap-x-2">
+          <Link href="/tracks" className="underline-offset-4 hover:underline">
+            {tn("catalog")}
+          </Link>
+          {" / "}
+          {t(`level.${course.level}`)}
+          {" · "}
           <AccessBadge access={course.access} price={course.price} />
-          <span className="text-muted-foreground text-sm">
-            {t("lessonsCount", { count: course.lessonsCount })}
-          </span>
-        </div>
-        <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+          {" · "}
+          {t("lessonsCount", { count: course.lessonsCount })}
+        </p>
+        <h1 className="text-4xl leading-tight font-extrabold tracking-tight text-balance md:text-6xl">
           {course.title}
         </h1>
-        <p className="text-muted-foreground text-lg">
+        <p className="text-muted-foreground text-lg md:text-xl">
           {course.shortDescription}
         </p>
         {course.isFallback && <TranslationPending />}
@@ -66,21 +69,25 @@ export async function CoursePage({ course }: { course: CourseDetailDto }) {
         </div>
       </header>
 
-      {course.description && (
-        <section className="mt-10">
-          <Markdown source={course.description} />
-        </section>
-      )}
-
-      <section className="mt-10" aria-labelledby="course-program">
-        <h2
-          id="course-program"
-          className="mb-4 text-2xl font-semibold tracking-tight"
+      <div className="border-line mt-10 grid gap-x-8 gap-y-10 border-t pt-10 lg:grid-cols-12">
+        {course.description && (
+          <section className="lg:col-span-5">
+            <Markdown source={course.description} />
+          </section>
+        )}
+        <section
+          className="border-primary border-l-[3px] pl-5 md:pl-6 lg:col-span-7"
+          aria-labelledby="course-program"
         >
-          {t("courseProgram")}
-        </h2>
-        <CourseProgram course={course} />
-      </section>
+          <h2
+            id="course-program"
+            className="mb-6 text-2xl font-bold tracking-tight md:text-3xl"
+          >
+            {t("courseProgram")}
+          </h2>
+          <CourseProgram course={course} />
+        </section>
+      </div>
     </div>
   );
 }

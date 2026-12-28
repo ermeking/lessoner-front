@@ -1,4 +1,4 @@
-import { BookOpen, GraduationCap } from "lucide-react";
+import { BookOpen, Mountain } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AccountMenu } from "@/features/auth/account-menu";
@@ -7,24 +7,26 @@ import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
 export async function Header() {
   const t = await getTranslations("nav");
+  const tc = await getTranslations("common");
 
   return (
-    <header className="border-border border-b">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-1 px-4 sm:gap-4">
+    <header className="border-line border-b">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1 px-4 sm:gap-4">
         <Link
           href="/"
           aria-label={t("home")}
-          className="text-foreground flex min-h-11 min-w-11 items-center justify-center rounded-md"
+          className="text-foreground font-heading flex min-h-11 min-w-11 items-center justify-center gap-2 text-xl font-extrabold tracking-tight"
         >
-          <GraduationCap className="size-6" />
+          <Mountain className="size-6" aria-hidden />
+          <span className="hidden sm:inline">{tc("brand")}</span>
         </Link>
-        <nav aria-label={t("catalog")} className="flex-1">
+        <nav aria-label={t("catalog")} className="flex flex-1 sm:pl-4">
           <Link
             href="/tracks"
             aria-label={t("catalog")}
-            className="text-muted-foreground hover:bg-muted hover:text-foreground flex min-h-11 w-fit items-center gap-2 rounded-md px-2 text-sm font-medium transition-colors sm:px-3"
+            className="text-foreground flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-medium underline-offset-4 hover:underline sm:w-fit"
           >
-            <BookOpen className="size-5 sm:size-4" aria-hidden />
+            <BookOpen className="size-5 sm:hidden" aria-hidden />
             <span className="hidden sm:inline">{t("catalog")}</span>
           </Link>
         </nav>

@@ -6,7 +6,8 @@
     "translationPendingHint": "The Russian text is shown for now.",
     "minutes": "{minutes} min",
     "retry": "Try again",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "brand": "Lessonner"
   },
   "nav": {
     "home": "Home",
@@ -71,7 +72,17 @@
     "stepProgressTitle": "Progress",
     "stepProgressText": "Progress is saved in your account, so you always see where you stopped.",
     "pricingTitle": "How much it costs",
-    "pricingText": "Basic courses are free, the rest cost 100 som per course. You pay once: access is forever, including future updates of the course."
+    "pricingText": "Basic courses are free, the rest cost 100 som per course. You pay once: access is forever, including future updates of the course.",
+    "heroKicker": "Start: zero · summit: middle",
+    "viewRoute": "See the route",
+    "languages": "Languages: Kyrgyz, Russian, English",
+    "routeTitle": "Routes: from the first lesson to the summit",
+    "routeText": "Courses in a track go in order: each one builds on the previous and ends with a final project.",
+    "stepStart": "Start",
+    "stepCamp": "Camp {n}",
+    "stepSummit": "Summit",
+    "priceAmount": "100 som",
+    "priceNote": "per course. Pay once, keep it forever."
   },
   "catalog": {
     "tracksTitle": "Tracks",

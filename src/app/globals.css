@@ -9,7 +9,11 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,87 +54,97 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* "Ascent" palette: a cool grey ground, navy ink, one orange accent (primary). Lines are 1px:
+   `border-line` is the strong ink line, `border-border` the soft one. `ink` is the inverted band. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --success: oklch(0.5 0.13 150);
-  --warning: oklch(0.52 0.12 70);
-  --code-keyword: oklch(0.5 0.19 20);
-  --code-string: oklch(0.42 0.1 250);
-  --code-number: oklch(0.48 0.17 260);
-  --code-active-line: oklch(0.145 0 0 / 4%);
-  --code-selection: oklch(0.7 0.1 250 / 35%);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #f3f5f7;
+  --foreground: #10243e;
+  --card: #ffffff;
+  --card-foreground: #10243e;
+  --popover: #ffffff;
+  --popover-foreground: #10243e;
+  --primary: #c4460a;
+  --primary-foreground: #ffffff;
+  --secondary: #e4e9ee;
+  --secondary-foreground: #10243e;
+  --muted: #e4e9ee;
+  --muted-foreground: #4a5d75;
+  --accent: #e4e9ee;
+  --accent-foreground: #10243e;
+  --destructive: #b4231f;
+  --success: #0b6b4f;
+  --warning: #8a5a00;
+  --line: #10243e;
+  --ink: #10243e;
+  --ink-foreground: #ffffff;
+  --ink-muted: #b7c6d6;
+  --code-keyword: #b4234a;
+  --code-string: #0b6b4f;
+  --code-number: #3b5bdb;
+  --code-active-line: rgb(16 36 62 / 5%);
+  --code-selection: rgb(59 91 219 / 25%);
+  --border: #b7c2ce;
+  --input: #8696a8;
+  --ring: #10243e;
+  --chart-1: #b7c2ce;
+  --chart-2: #8696a8;
+  --chart-3: #4a5d75;
+  --chart-4: #2f4460;
+  --chart-5: #10243e;
+  --radius: 0.25rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #10243e;
+  --sidebar-primary: #c4460a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e4e9ee;
+  --sidebar-accent-foreground: #10243e;
+  --sidebar-border: #b7c2ce;
+  --sidebar-ring: #10243e;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --success: oklch(0.78 0.16 150);
-  --warning: oklch(0.8 0.14 80);
-  --code-keyword: oklch(0.75 0.14 20);
-  --code-string: oklch(0.82 0.08 240);
-  --code-number: oklch(0.78 0.11 250);
-  --code-active-line: oklch(1 0 0 / 5%);
-  --code-selection: oklch(0.6 0.12 250 / 45%);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #0b1728;
+  --foreground: #e8eef5;
+  --card: #10243e;
+  --card-foreground: #e8eef5;
+  --popover: #10243e;
+  --popover-foreground: #e8eef5;
+  --primary: #f0763a;
+  --primary-foreground: #0b1728;
+  --secondary: #17304f;
+  --secondary-foreground: #e8eef5;
+  --muted: #17304f;
+  --muted-foreground: #9fb2c8;
+  --accent: #17304f;
+  --accent-foreground: #e8eef5;
+  --destructive: #ff8a7a;
+  --success: #6fd3a8;
+  --warning: #f2c46b;
+  --line: #9fb2c8;
+  --ink: #e8eef5;
+  --ink-foreground: #0b1728;
+  --ink-muted: #4a5d75;
+  --code-keyword: #ff9bb0;
+  --code-string: #8fe0bd;
+  --code-number: #a8bcff;
+  --code-active-line: rgb(255 255 255 / 5%);
+  --code-selection: rgb(120 150 255 / 35%);
+  --border: #2f4460;
+  --input: #55708f;
+  --ring: #e8eef5;
+  --chart-1: #9fb2c8;
+  --chart-2: #6f86a1;
+  --chart-3: #4a5d75;
+  --chart-4: #2f4460;
+  --chart-5: #17304f;
+  --sidebar: #10243e;
+  --sidebar-foreground: #e8eef5;
+  --sidebar-primary: #f0763a;
+  --sidebar-primary-foreground: #0b1728;
+  --sidebar-accent: #17304f;
+  --sidebar-accent-foreground: #e8eef5;
+  --sidebar-border: #2f4460;
+  --sidebar-ring: #e8eef5;
 }
 
 @layer base {
@@ -143,6 +157,32 @@
   html {
     @apply font-sans;
   }
+  h1,
+  h2 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Monospace caption: section numbers, levels, lesson counts. */
+  .caption {
+    @apply text-muted-foreground font-mono text-xs tracking-wide uppercase;
+  }
+  /* The route line of the home page is drawn once. */
+  .route-line {
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .route-line {
+      animation: route-draw 2.2s ease-out 0.3s backwards;
+    }
+  }
+}
+
+@keyframes route-draw {
+  from {
+    transform: scaleX(0);
+  }
 }
 /* Content typography for lib/markdown (lessons, statements, course descriptions).
    Phone first: 16px text; up to 17px on wider screens; lines stay readable at ~70ch. */
@@ -154,10 +194,10 @@
     @apply mt-4;
   }
   .prose-content h2 {
-    @apply mt-10 mb-3 text-2xl font-semibold tracking-tight;
+    @apply font-heading mt-10 mb-3 text-2xl font-bold tracking-tight;
   }
   .prose-content h3 {
-    @apply mt-8 mb-2 text-xl font-semibold;
+    @apply font-heading mt-8 mb-2 text-xl font-bold;
   }
   .prose-content a {
     @apply text-primary font-medium underline underline-offset-4;

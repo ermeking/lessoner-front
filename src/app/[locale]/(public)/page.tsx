@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
-import { getTracksServer } from "@/features/catalog/server";
+import {
+  getCourseOutlineServer,
+  getTracksServer,
+  getTrackServer,
+} from "@/features/catalog/server";
 import { HomePage } from "@/features/catalog/home-page";
 import { buildAlternates } from "@/shared/lib/seo";
 
@@ -19,6 +23,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const tracks = await getTracksServer(locale);
-  return <HomePage tracks={tracks} />;
+  const summaries = await getTracksServer(locale);
+  const tracks = (
+    await Promise.all(
+      summaries.map((track) => getTrackServer(track.slug, locale)),
+    )
+  ).filter((track) => track !== null);
+  // The course whose program is shown next to the headline: the first one of the catalog.
+  const firstCourse = tracks.flatMap((track) => track.courses)[0];
+  const startCourse = firstCourse
+    ? await getCourseOutlineServer(firstCourse.slug, locale)
+    : null;
+  return <HomePage tracks={tracks} startCourse={startCourse} />;
 }

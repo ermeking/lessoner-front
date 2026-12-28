@@ -26,7 +26,7 @@ export function LocaleSwitcher() {
     <div
       role="group"
       aria-label={t("changeLanguage")}
-      className="flex items-center gap-1"
+      className="flex items-center"
     >
       {routing.locales.map((locale) => (
         <Link
@@ -38,10 +38,10 @@ export function LocaleSwitcher() {
           }}
           aria-current={locale === activeLocale ? "true" : undefined}
           className={cn(
-            "flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 text-xs font-medium uppercase transition-colors",
+            "flex min-h-11 min-w-11 items-center justify-center px-2 font-mono text-xs uppercase underline-offset-8",
             locale === activeLocale
-              ? "bg-secondary text-secondary-foreground"
-              : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              ? "text-foreground font-bold underline decoration-2"
+              : "text-muted-foreground hover:text-foreground hover:underline",
           )}
         >
           {locale}

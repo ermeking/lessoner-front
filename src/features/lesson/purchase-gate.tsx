@@ -14,11 +14,9 @@ export async function PurchaseGate({ course }: { course: CourseDetailDto }) {
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 md:py-12">
       <Breadcrumbs course={course} />
-      <div className="border-border bg-card mt-8 flex flex-col items-start gap-4 rounded-2xl border p-6 md:p-8">
-        <span className="bg-secondary text-secondary-foreground flex size-12 items-center justify-center rounded-xl">
-          <Lock className="size-6" aria-hidden />
-        </span>
-        <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+      <div className="border-line bg-card mt-8 flex flex-col items-start gap-4 border p-6 md:p-8">
+        <Lock className="text-muted-foreground size-6" aria-hidden />
+        <h1 className="text-2xl font-extrabold tracking-tight text-balance md:text-4xl">
           {t("purchaseTitle")}
         </h1>
         <p className="text-muted-foreground">
