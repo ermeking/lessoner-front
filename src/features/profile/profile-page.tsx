@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import { type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -14,6 +14,7 @@ import {
   useAuthLogoutAll,
   useAuthSendVerifyEmail,
   useUsersChangePassword,
+  useUsersDeleteMe,
   useUsersUpdateMe,
 } from "@/gen/hooks";
 import type { MeResponseDto } from "@/gen/types";
@@ -53,6 +54,15 @@ export function ProfilePage({ initialMe }: { initialMe: MeResponseDto }) {
       <Section title={t("sessions")}>
         <LogoutAll />
       </Section>
+      {/* The API refuses an administrator: the site could lose the only one. */}
+      {me.role !== "ADMIN" && (
+        <Section title={t("deleteTitle")}>
+          <DeleteAccount
+            key={String(me.hasPassword)}
+            hasPassword={me.hasPassword}
+          />
+        </Section>
+      )}
     </div>
   );
 }
@@ -267,5 +277,78 @@ function LogoutAll() {
       cancelLabel={te("cancel")}
       onConfirm={() => logoutAll.mutate(undefined)}
     />
+  );
+}
+
+function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
+  const t = useTranslations("profile");
+  const te = useTranslations("exercise");
+  const errorMessage = useApiErrorMessage();
+  const signedOut = useSignedOut();
+  const [asking, setAsking] = useState(false);
+  const remove = useUsersDeleteMe();
+  const form = useForm({
+    resolver: zodResolver(
+      z.object({
+        currentPassword: z
+          .string()
+          .min(hasPassword ? 1 : 0)
+          .max(128),
+      }),
+    ),
+    defaultValues: { currentPassword: "" },
+  });
+  const confirm = form.handleSubmit(async ({ currentPassword }) => {
+    try {
+      await remove.mutateAsync({
+        body: hasPassword ? { currentPassword } : {},
+      });
+      toast.success(t("deleted"));
+      signedOut("/");
+    } catch (error) {
+      if (!applyServerErrors(form, error)) {
+        const wrong = isApiError(error) && error.code === "INVALID_CREDENTIALS";
+        form.setError("root", {
+          message: wrong ? t("currentPasswordWrong") : errorMessage(error),
+        });
+      }
+    }
+  });
+  const rootError = form.formState.errors.root?.message;
+  return (
+    <form
+      onSubmit={form.handleSubmit(() => setAsking(true))}
+      noValidate
+      className="space-y-4"
+    >
+      <p className="text-muted-foreground">{t("deleteText")}</p>
+      {rootError && <FormError>{rootError}</FormError>}
+      {hasPassword && (
+        <FormField
+          form={form}
+          name="currentPassword"
+          label={t("currentPassword")}
+          type="password"
+          autoComplete="current-password"
+        />
+      )}
+      <Button
+        type="submit"
+        variant="destructive"
+        disabled={remove.isPending}
+        className="min-h-11 px-4"
+      >
+        {t("deleteSubmit")}
+      </Button>
+      <ConfirmDialog
+        open={asking}
+        onOpenChange={setAsking}
+        title={t("deleteConfirmTitle")}
+        description={t("deleteText")}
+        confirmLabel={t("deleteConfirm")}
+        cancelLabel={te("cancel")}
+        onConfirm={() => void confirm()}
+      />
+    </form>
   );
 }

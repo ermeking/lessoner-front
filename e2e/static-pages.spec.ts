@@ -45,11 +45,15 @@ test.describe("static pages", () => {
     }
   }
 
-  test("terms and privacy are marked as placeholders", async ({ page }) => {
-    await page.goto("/ru/terms");
-    await expect(page.locator("article")).toContainText("заглушка");
-    await page.goto("/en/privacy");
-    await expect(page.locator("article")).toContainText("placeholder");
+  // Google Play asks for an address where the way to delete an account is described.
+  test("the privacy policy has a section about deleting the account", async ({
+    page,
+  }) => {
+    await page.goto("/en/privacy#deleting-your-account");
+    await expect(page.locator("#deleting-your-account")).toBeInViewport();
+    await expect(
+      page.locator("article").getByRole("link", { name: "profile" }),
+    ).toHaveAttribute("href", /\/profile$/);
   });
 
   test("the footer links lead to the pages and keep the language", async ({

@@ -64,4 +64,5 @@ export { learningOpenHintMutationKey, learningOpenHintMutationOptions, useLearni
 export { learningSubmitMutationKey, learningSubmitMutationOptions, useLearningSubmit } from './useLearningSubmit'
 export { reportsCreateMutationKey, reportsCreateMutationOptions, useReportsCreate } from './useReportsCreate'
 export { useUsersChangePassword, usersChangePasswordMutationKey, usersChangePasswordMutationOptions } from './useUsersChangePassword'
+export { useUsersDeleteMe, usersDeleteMeMutationKey, usersDeleteMeMutationOptions } from './useUsersDeleteMe'
 export { useUsersUpdateMe, usersUpdateMeMutationKey, usersUpdateMeMutationOptions } from './useUsersUpdateMe'
