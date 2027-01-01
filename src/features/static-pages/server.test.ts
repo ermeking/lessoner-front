@@ -19,13 +19,11 @@ describe("content/pages: every page exists in every language", () => {
   });
 
   it.each(locales)(
-    "%s: terms and privacy say that they are placeholders",
+    "%s: the privacy policy tells how to delete the account",
     async (locale) => {
       const { getStaticPage } = await import("./server");
-      for (const slug of ["terms", "privacy"] as const) {
-        const page = await getStaticPage(locale, slug);
-        expect(page?.source).toMatch(/^:::warning/);
-      }
+      const page = await getStaticPage(locale, "privacy");
+      expect(page?.source).toContain(`(/${locale}/profile)`);
     },
   );
 });

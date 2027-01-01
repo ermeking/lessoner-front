@@ -240,7 +240,13 @@
     "logoutAllTitle": "Log out on all devices?",
     "logoutAllText": "You will have to log in again everywhere, including here.",
     "logoutAllConfirm": "Log out",
-    "currentPasswordWrong": "The current password is wrong."
+    "currentPasswordWrong": "The current password is wrong.",
+    "deleteTitle": "Delete account",
+    "deleteText": "Your progress, submitted code and access to courses will be deleted with the account. They cannot be restored.",
+    "deleteSubmit": "Delete account",
+    "deleteConfirmTitle": "Delete the account forever?",
+    "deleteConfirm": "Delete forever",
+    "deleted": "The account is deleted"
   },
   "reports": {
     "openLesson": "Report a problem with the lesson",

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { newEmail, PASSWORD, registerByApi, requireApi } from "./helpers";
 
 // One project is enough, and /auth/* allows only 10 requests a minute from one address.
@@ -12,7 +12,7 @@ test.beforeAll(requireApi);
 
 const menu = (page: Page) =>
   page.getByRole("button", { name: /Меню аккаунта/ });
-const field = (page: Page, name: string) =>
+const field = (page: Page | Locator, name: string) =>
   page.getByLabel(name, { exact: true });
 
 async function noOverflow(page: Page) {
@@ -119,7 +119,9 @@ test("profile: name, language, password, all devices", async ({
   await field(page, "Имя").fill("Бермет");
   await page.getByRole("button", { name: "Сохранить", exact: true }).click();
   await expect(page.getByText("Сохранено")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Меню аккаунта: Бермет" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Меню аккаунта: Бермет" }),
+  ).toBeVisible();
 
   await page.getByLabel("Язык интерфейса").selectOption("en");
   await expect(page).toHaveURL(/\/en\/profile$/);
@@ -141,12 +143,14 @@ test("profile: name, language, password, all devices", async ({
     .toBe("ru");
 
   const save = page.getByRole("button", { name: "Сохранить пароль" });
-  await field(page, "Текущий пароль").fill("wrong-password");
+  // The section about deleting the account has a field with the same label below.
+  const current = field(page, "Текущий пароль").first();
+  await current.fill("wrong-password");
   await field(page, "Новый пароль").fill("another-horse-2");
   await save.click();
   await expect(page.getByText("Неверный email или пароль.")).toHaveCount(0);
   await expect(page.getByText("Текущий пароль неверный.")).toBeVisible();
-  await field(page, "Текущий пароль").fill(PASSWORD);
+  await current.fill(PASSWORD);
   await save.click();
   await expect(page.getByText("Пароль сохранён.")).toBeVisible();
   await expect(field(page, "Новый пароль")).toHaveValue("");
@@ -165,6 +169,38 @@ test("profile: name, language, password, all devices", async ({
   await expect(page).toHaveURL(/\/ru\/login$/);
   expect((await other.request.get("/api/v1/auth/me")).status()).toBe(401);
   await other.close();
+});
+
+test("deletes the account: asks for the password and for a confirmation", async ({
+  page,
+}) => {
+  const email = await registerByApi(page);
+  await page.goto("/ru/profile");
+  const section = page.locator("section", {
+    has: page.getByRole("heading", { name: "Удаление аккаунта" }),
+  });
+  const ask = section.getByRole("button", { name: "Удалить аккаунт" });
+  const confirm = page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "Удалить навсегда" });
+
+  await ask.click();
+  await expect(section.getByText("Обязательное поле")).toBeVisible();
+  await field(section, "Текущий пароль").fill("wrong-password");
+  await ask.click();
+  await confirm.click();
+  await expect(section.getByText("Текущий пароль неверный.")).toBeVisible();
+
+  await field(section, "Текущий пароль").fill(PASSWORD);
+  await ask.click();
+  await confirm.click();
+  await expect(page).toHaveURL(/\/ru$/);
+  await expect(page.getByRole("link", { name: "Войти" })).toBeVisible();
+  const login = await page.request.post("/api/v1/auth/login", {
+    headers: { Origin: "http://localhost:3001" },
+    data: { email, password: PASSWORD },
+  });
+  expect(login.status()).toBe(401);
 });
 
 test("links from letters: a used link is explained", async ({ page }) => {

@@ -28,7 +28,7 @@ export async function HomePage({
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:py-16 lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col items-start gap-6 lg:col-span-7">
           <p className="caption">{t("heroKicker")}</p>
-          <h1 className="font-heading text-4xl leading-[1.05] font-extrabold tracking-tight text-balance md:text-6xl">
+          <h1 className="font-heading text-[2rem] leading-[1.05] font-extrabold tracking-tight text-balance sm:text-4xl md:text-6xl lg:text-5xl xl:text-6xl">
             {t("heroTitle")}
           </h1>
           <p className="text-muted-foreground max-w-xl text-lg md:text-xl">
