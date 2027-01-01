@@ -3,7 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { CircleCheck, Lightbulb, Play, RotateCcw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   learningGetLessonStateQueryKey,
   useLearningGetLessonState,
@@ -138,6 +138,12 @@ function Workspace({
       openHint.mutate({ path: { id: exercise.id }, body: { level } });
   }
 
+  // On a phone the button is often at the bottom of the screen: without this nothing seems to happen.
+  const answer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (result || broken) answer.current?.scrollIntoView({ block: "nearest" });
+  }, [result, broken]);
+
   const isPython = exercise.runtime === "PYTHON";
   useEffect(() => (isPython ? releasePython : undefined), [isPython]);
 
@@ -224,7 +230,7 @@ function Workspace({
         />
       </div>
 
-      <div role="status">
+      <div ref={answer} role="status" className="scroll-my-4">
         {running && isPython && !result && <p>{t("startingPython")}</p>}
         {broken && <p>{t("sandboxError")}</p>}
         {result && <ResultsPanel result={result} runtime={exercise.runtime} />}

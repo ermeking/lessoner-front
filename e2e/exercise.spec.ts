@@ -47,6 +47,18 @@ test("wrong solution → message, right solution → all tests passed, login not
   );
 });
 
+test("the answer comes into view when the button is at the bottom of the screen", async ({
+  page,
+}) => {
+  await page.goto(LESSON);
+  await expect(check(page)).toBeVisible();
+  await check(page).evaluate((button) =>
+    button.scrollIntoView({ block: "end", behavior: "instant" }),
+  );
+  await check(page).click();
+  await expect(page.getByText(/Пройдено тестов/)).toBeInViewport();
+});
+
 test("Ctrl+Enter runs, a syntax error shows its line", async ({ page }) => {
   await page.goto(LESSON);
   await write(page, "const a = 1;\nconst b = ;");
