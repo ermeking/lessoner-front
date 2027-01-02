@@ -2,6 +2,7 @@ import type { Locale } from "next-intl";
 import { HARNESS_SOURCE } from "./harness-source";
 import { PYTHON_HARNESS_SOURCE } from "./python-harness-source";
 import { SQL_RUNTIME_SOURCE } from "./sql-runtime-source";
+import { TEXT_RUNTIME_SOURCE } from "./text-runtime-source";
 
 /**
  * Everything goes into one classic script: harness → student's code → tests. They share one scope,
@@ -87,6 +88,23 @@ this.onmessage = function (event) {
     .catch(function (error) { __crash(error, 0); });
 };`,
     // SQLite reports no line numbers, and the only JavaScript here is the author's.
+    toStudentLine: () => null,
+    toSyntaxErrorLine: () => 1,
+  };
+}
+
+/** Text exercises: harness → text-runtime → tests. The student's sheet is a string here too. */
+export function buildTextWorkerScript(
+  sheet: string,
+  tests: string,
+  locale: Locale,
+): WorkerScript {
+  return {
+    source: `${prelude(locale)}${TEXT_RUNTIME_SOURCE}
+createTextRuntime({ code: ${JSON.stringify(sheet)}, locale: ${JSON.stringify(locale)}, test: test }).install(this);
+${tests}
+;__runTests();`,
+    // The only JavaScript here is the author's.
     toStudentLine: () => null,
     toSyntaxErrorLine: () => 1,
   };

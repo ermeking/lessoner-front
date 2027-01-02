@@ -10,8 +10,13 @@ import {
 } from "./python-harness-source";
 import { SQL_RUNTIME_SOURCE, SQL_RUNTIME_VERSION } from "./sql-runtime-source";
 import {
+  TEXT_RUNTIME_SOURCE,
+  TEXT_RUNTIME_VERSION,
+} from "./text-runtime-source";
+import {
   buildPythonWorkerScript,
   buildSqlWorkerScript,
+  buildTextWorkerScript,
   buildWorkerScript,
   PYODIDE_INFO,
 } from "./worker-script";
@@ -27,6 +32,21 @@ describe("harness copy", () => {
     const file = readFileSync(path.join(__dirname, "sql-runtime.js"), "utf8");
     expect(SQL_RUNTIME_SOURCE).toBe(file);
     expect(file).toContain(`SQL_RUNTIME_VERSION = '${SQL_RUNTIME_VERSION}'`);
+  });
+});
+
+describe("text exercises", () => {
+  it("the runtime in the sandbox is text-runtime.js itself", () => {
+    const file = readFileSync(path.join(__dirname, "text-runtime.js"), "utf8");
+    expect(TEXT_RUNTIME_SOURCE).toBe(file);
+    expect(file).toContain(`TEXT_RUNTIME_VERSION = '${TEXT_RUNTIME_VERSION}'`);
+  });
+
+  it("the sheet stays a string, whatever is in it", () => {
+    const sheet = "{'); hacked = true; `${1}` \" \n */ \\ \u2028}";
+    const { source } = buildTextWorkerScript(sheet, "answers([])", "ru");
+    expect(source).toContain(`code: ${JSON.stringify(sheet)},`);
+    expect(() => new vm.Script(source)).not.toThrow();
   });
 });
 

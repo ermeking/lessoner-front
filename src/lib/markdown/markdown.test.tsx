@@ -29,14 +29,18 @@ describe("renderMarkdown: sanitizing", () => {
       '<img src="x" onerror="alert(1)">\n\n[ссылка](javascript:alert(1)) и [норм](https://example.com)',
     );
     expect(container.querySelector("[onerror]")).toBeNull();
-    const links = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    const links = [...container.querySelectorAll("a")].map((a) =>
+      a.getAttribute("href"),
+    );
     expect(links).not.toContain("javascript:alert(1)");
     expect(links).toContain("https://example.com");
     expect(screen.getByText("ссылка").tagName).toBe("SPAN");
   });
 
   it("keeps GFM tables and lists", async () => {
-    const { container } = await renderMd("| a | b |\n|---|---|\n| 1 | 2 |\n\n- один\n- два");
+    const { container } = await renderMd(
+      "| a | b |\n|---|---|\n| 1 | 2 |\n\n- один\n- два",
+    );
     expect(container.querySelector("table")).not.toBeNull();
     expect(container.querySelectorAll("li")).toHaveLength(2);
   });
@@ -61,9 +65,18 @@ describe("renderMarkdown: callouts", () => {
     expect(container).toHaveTextContent("Текст");
   });
 
+  it(":say[...] becomes a button that reads the phrase", async () => {
+    await renderMd("Скажи :say[Nice to **meet** you!] вслух.");
+    expect(
+      screen.getByRole("button", { name: "Nice to meet you!" }),
+    ).toBeInTheDocument();
+  });
+
   it("a colon in prose does not eat words", async () => {
     await renderMd("Ответ:да и время 10:30");
-    expect(screen.getByTestId("root")).toHaveTextContent("Ответ:да и время 10:30");
+    expect(screen.getByTestId("root")).toHaveTextContent(
+      "Ответ:да и время 10:30",
+    );
   });
 });
 
@@ -71,7 +84,9 @@ describe("renderMarkdown: code and headings", () => {
   it("highlights code and adds a copy button", async () => {
     const { container } = await renderMd("```js\nconst a = 1;\n```");
     expect(container.querySelector("pre.shiki")).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Копировать код" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Копировать код" }),
+    ).toBeInTheDocument();
     expect(container.querySelector("pre")).toHaveTextContent("const a = 1;");
   });
 
@@ -81,7 +96,9 @@ describe("renderMarkdown: code and headings", () => {
   });
 
   it("headings get ids and anchor links; # is rendered as h2", async () => {
-    const { container } = await renderMd("# Заголовок\n\n## Переменные\n\n### Let и const");
+    const { container } = await renderMd(
+      "# Заголовок\n\n## Переменные\n\n### Let и const",
+    );
     expect(container.querySelector("h1")).toBeNull();
     expect(container.querySelectorAll("h2")).toHaveLength(2);
     const h3 = container.querySelector("h3");

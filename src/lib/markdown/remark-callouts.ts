@@ -1,5 +1,9 @@
 import type { Root } from "mdast";
-import type { ContainerDirective, LeafDirective, TextDirective } from "mdast-util-directive";
+import type {
+  ContainerDirective,
+  LeafDirective,
+  TextDirective,
+} from "mdast-util-directive";
 import { visit } from "unist-util-visit";
 
 export const CALLOUT_TYPES = ["note", "tip", "warning"] as const;
@@ -7,6 +11,14 @@ export type CalloutType = (typeof CALLOUT_TYPES)[number];
 
 const isCallout = (name: string): name is CalloutType =>
   (CALLOUT_TYPES as readonly string[]).includes(name);
+
+function phraseOf(directive: TextDirective) {
+  let phrase = "";
+  visit(directive, "text", (node) => {
+    phrase += node.value;
+  });
+  return phrase;
+}
 
 /**
  * `:::note`, `:::tip`, `:::warning` become `<aside data-callout="…">`.
@@ -24,11 +36,35 @@ export function remarkCallouts() {
           : { hName: "div" };
         return;
       }
-      if ((node.type === "textDirective" || node.type === "leafDirective") && parent && index !== undefined) {
+      if (
+        (node.type === "textDirective" || node.type === "leafDirective") &&
+        parent &&
+        index !== undefined
+      ) {
         const directive = node as TextDirective | LeafDirective;
+        // `:say[Hello]` is an English phrase that is read aloud.
+        if (
+          directive.type === "textDirective" &&
+          directive.name === "say" &&
+          directive.children.length > 0
+        ) {
+          directive.data = {
+            hName: "span",
+            hProperties: { dataSay: phraseOf(directive) },
+          };
+          return;
+        }
         const marker = directive.type === "textDirective" ? ":" : "::";
-        const text = { type: "text" as const, value: `${marker}${directive.name}` };
-        parent.children.splice(index, 1, text, ...(directive.children as typeof parent.children));
+        const text = {
+          type: "text" as const,
+          value: `${marker}${directive.name}`,
+        };
+        parent.children.splice(
+          index,
+          1,
+          text,
+          ...(directive.children as typeof parent.children),
+        );
       }
     });
   };

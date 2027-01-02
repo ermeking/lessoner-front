@@ -60,7 +60,7 @@ const FIELDS: Record<Entity, Field[]> = {
   ],
   exercises: [
     SLUG,
-    { name: "runtime", type: "select", options: ["JS", "SQL", "PYTHON"] },
+    { name: "runtime", type: "select", options: ["JS", "SQL", "PYTHON", "TEXT"] },
     { name: "timeLimitSec", type: "number", empty: null },
     { name: "isInterview", type: "checkbox" },
   ],

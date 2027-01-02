@@ -4,6 +4,7 @@ import { loadPython } from "./python";
 import { loadSqlite } from "./sqlite";
 import {
   buildSqlWorkerScript,
+  buildTextWorkerScript,
   buildWorkerScript,
   type WorkerScript,
 } from "./worker-script";
@@ -80,6 +81,9 @@ export async function runInSandbox(
   }
   if (runtime === "PYTHON") {
     return runPython({ code: source, tests, locale }, hooks);
+  }
+  if (runtime === "TEXT") {
+    return startSandbox(buildTextWorkerScript(source, tests, locale), hooks);
   }
   // Loaded before the sandbox starts, so a slow connection does not eat the time limit.
   const { glue, wasm } = await loadSqlite();

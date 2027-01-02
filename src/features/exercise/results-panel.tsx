@@ -16,6 +16,11 @@ export function ResultsPanel({
   const t = useTranslations("exercise");
   const passedCount = result.results.filter((test) => test.passed).length;
   const passed = result.status === "passed";
+  const isText = runtime === "TEXT";
+  // The right answers of a text exercise are already marked in its fields.
+  const tests = isText
+    ? result.results.filter((test) => !test.passed)
+    : result.results;
 
   return (
     <div
@@ -30,9 +35,9 @@ export function ResultsPanel({
         )}
       >
         {passed
-          ? t("passed")
+          ? t(isText ? "textPassed" : "passed")
           : result.results.length > 0
-            ? t("testsPassed", {
+            ? t(isText ? "textScore" : "testsPassed", {
                 passed: passedCount,
                 total: result.results.length,
               })
@@ -59,9 +64,9 @@ export function ResultsPanel({
         />
       )}
 
-      {result.results.length > 0 && (
+      {tests.length > 0 && (
         <ul className="space-y-3">
-          {result.results.map((test, index) => (
+          {tests.map((test, index) => (
             <li key={index} className="flex gap-2" data-passed={test.passed}>
               {test.passed ? (
                 <Check
@@ -77,7 +82,12 @@ export function ResultsPanel({
               <div className="min-w-0">
                 <p>{test.name}</p>
                 {test.failure && (
-                  <p className="text-muted-foreground font-mono text-sm break-words whitespace-pre-wrap">
+                  <p
+                    className={cn(
+                      "text-muted-foreground text-sm break-words whitespace-pre-wrap",
+                      !isText && "font-mono",
+                    )}
+                  >
                     <FailureText failure={test.failure} />
                   </p>
                 )}

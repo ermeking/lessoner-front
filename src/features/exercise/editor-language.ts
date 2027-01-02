@@ -6,4 +6,6 @@ export const EDITOR_LANGUAGE: Record<RuntimeKey, EditorLanguage> = {
   JS: "js",
   SQL: "sql",
   PYTHON: "python",
+  // Seen only in the admin: a student gets fields instead of an editor.
+  TEXT: "markdown",
 };

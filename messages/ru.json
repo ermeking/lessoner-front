@@ -162,6 +162,8 @@
       "toThrow": "Ожидалось, что функция выбросит ошибку",
       "toBeCloseTo": "Ожидалось примерно {expected}, получено {received}",
       "unknown": "Проверка не прошла, получено {received}",
+      "wrongAnswer": "Ответ неверный",
+      "noAnswer": "Нет ответа",
       "not": {
         "toBe": "Получено {received}, а должно быть другое значение",
         "toEqual": "Получено {received}, а должно быть другое значение",
@@ -175,7 +177,19 @@
     "solved": "Задание решено",
     "showSolution": "Показать решение",
     "solutionLocked": "Откроется после верного решения или всех подсказок.",
-    "solutionTitle": "Решение"
+    "solutionTitle": "Решение",
+    "sheetLabel": "Задание «{title}»",
+    "blankLabel": "Ответ {number}",
+    "choose": "{number}: выбрать",
+    "textPassed": "Всё верно!",
+    "textScore": "Верных ответов: {passed} из {total}",
+    "textResetTitle": "Очистить ответы?",
+    "textResetText": "Все вписанные ответы будут удалены."
+  },
+  "speech": {
+    "listen": "Прослушать",
+    "unavailable": "(озвучка здесь недоступна)",
+    "unavailableText": "Озвучка здесь недоступна, поэтому вот текст:"
   },
   "auth": {
     "loginTitle": "Вход",

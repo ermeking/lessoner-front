@@ -8,6 +8,7 @@ import path from "node:path";
 const FILES = [
   { file: "harness.js", constant: "HARNESS", comment: "//" },
   { file: "sql-runtime.js", constant: "SQL_RUNTIME", comment: "//" },
+  { file: "text-runtime.js", constant: "TEXT_RUNTIME", comment: "//" },
   { file: "python_harness.py", constant: "PYTHON_HARNESS", comment: "#" },
 ];
 

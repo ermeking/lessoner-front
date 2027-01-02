@@ -162,6 +162,8 @@
       "toThrow": "Функция ката чыгарышы керек",
       "toBeCloseTo": "Болжол менен {expected} күтүлгөн, алынган: {received}",
       "unknown": "Текшерүү өткөн жок, алынган: {received}",
+      "wrongAnswer": "Жооп туура эмес",
+      "noAnswer": "Жооп жок",
       "not": {
         "toBe": "Алынган: {received}, бирок башка маани болушу керек",
         "toEqual": "Алынган: {received}, бирок башка маани болушу керек",
@@ -175,7 +177,19 @@
     "solved": "Тапшырма чечилди",
     "showSolution": "Чечимди көрсөтүү",
     "solutionLocked": "Туура чечимден же бардык кеңештерден кийин ачылат.",
-    "solutionTitle": "Чечим"
+    "solutionTitle": "Чечим",
+    "sheetLabel": "«{title}» тапшырмасы",
+    "blankLabel": "{number}-жооп",
+    "choose": "{number}: тандоо",
+    "textPassed": "Баары туура!",
+    "textScore": "Туура жооптор: {total} ичинен {passed}",
+    "textResetTitle": "Жоопторду тазалайсызбы?",
+    "textResetText": "Жазылган жооптордун баары өчүрүлөт."
+  },
+  "speech": {
+    "listen": "Угуу",
+    "unavailable": "(бул жерде үн жеткиликсиз)",
+    "unavailableText": "Бул жерде үн жеткиликсиз, ошондуктан текстти окуңуз:"
   },
   "auth": {
     "loginTitle": "Кирүү",

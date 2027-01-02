@@ -345,6 +345,20 @@ function buildChecks(): Check[] {
       },
     },
     {
+      id: "text",
+      title: "Text: the sheet is checked and never executed",
+      run: async () => {
+        const result = await run({
+          runtime: "TEXT",
+          code: "{</script><script>postMessage(1)</script>} {am} {is:am|is}",
+          tests: "answers([['x'], ['am'], ['is']]);",
+          locale: "ru",
+        });
+        const marks = result.results.map((test) => test.passed).join();
+        return { ok: marks === "false,true,true", detail: marks };
+      },
+    },
+    {
       id: "python",
       title: "Python starts inside the sandbox and has no network",
       run: async () => {

@@ -5,4 +5,4 @@
 
 import * as z from 'zod'
 
-export const runtimeSchema = z.enum(['JS', 'SQL', 'PYTHON'])
+export const runtimeSchema = z.enum(['JS', 'SQL', 'PYTHON', 'TEXT'])

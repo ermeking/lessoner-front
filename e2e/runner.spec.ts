@@ -170,7 +170,7 @@ test("the isolation self-check passes", async ({ page }) => {
     .allTextContents();
   expect(failed, failed.join("\n")).toEqual([]);
   await expect(page.getByTestId("verdict")).toHaveText("PASS");
-  expect(await page.locator('[data-testid^="check-"]').count()).toBe(17);
+  expect(await page.locator('[data-testid^="check-"]').count()).toBe(18);
 });
 
 test.describe("SQL", () => {

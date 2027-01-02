@@ -34,6 +34,8 @@ import {
 } from "./progress-notice";
 import { ResultsPanel } from "./results-panel";
 import { Solution } from "./solution";
+import { isSameSheet } from "./text-sheet";
+import { TextSheetForm } from "./text-sheet-form";
 import { useProgressUpdate } from "./use-progress-update";
 
 export type WorkspaceExercise = Pick<
@@ -82,9 +84,14 @@ function Workspace({
 }: Props & { saved: Omit<ExerciseStateResponseDto, "exerciseId"> }) {
   const t = useTranslations("exercise");
   const locale = useLocale();
-  const [code, setCode] = useState(
-    () => loadDraft(exercise.id) ?? saved.lastCode ?? exercise.starterCode,
-  );
+  const isText = exercise.runtime === "TEXT";
+  const [code, setCode] = useState(() => {
+    const last = loadDraft(exercise.id) ?? saved.lastCode;
+    if (last === null) return exercise.starterCode;
+    return isText && !isSameSheet(last, exercise.starterCode)
+      ? exercise.starterCode
+      : last;
+  });
   const [editorKey, setEditorKey] = useState(0);
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
@@ -192,14 +199,24 @@ function Workspace({
       )}
       {/* Python starts slowly: begin as soon as the student is about to write. */}
       <div onFocus={isPython ? warmUpPython : undefined}>
-        <CodeEditor
-          key={editorKey}
-          initialCode={code}
-          label={t("editorLabel", { title: exercise.title })}
-          language={EDITOR_LANGUAGE[exercise.runtime]}
-          onChange={change}
-          onRun={run}
-        />
+        {isText ? (
+          <TextSheetForm
+            sheet={code}
+            label={t("sheetLabel", { title: exercise.title })}
+            results={result?.results}
+            onChange={change}
+            onSubmit={run}
+          />
+        ) : (
+          <CodeEditor
+            key={editorKey}
+            initialCode={code}
+            label={t("editorLabel", { title: exercise.title })}
+            language={EDITOR_LANGUAGE[exercise.runtime]}
+            onChange={change}
+            onRun={run}
+          />
+        )}
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -222,8 +239,8 @@ function Workspace({
               {t("reset")}
             </Button>
           }
-          title={t("resetTitle")}
-          description={t("resetText")}
+          title={t(isText ? "textResetTitle" : "resetTitle")}
+          description={t(isText ? "textResetText" : "resetText")}
           confirmLabel={t("resetConfirm")}
           cancelLabel={t("cancel")}
           onConfirm={reset}
@@ -275,6 +292,7 @@ function Workspace({
       {!isGuest && (
         <Solution
           exerciseId={exercise.id}
+          isText={isText}
           isOpen={saved.passed || openedHints >= hints.length}
         />
       )}

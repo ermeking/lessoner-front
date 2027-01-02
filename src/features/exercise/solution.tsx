@@ -6,13 +6,17 @@ import { useState } from "react";
 import { useLearningGetSolution } from "@/gen/hooks";
 import { useApiErrorMessage } from "@/lib/api/use-api-error-message";
 import { Button } from "@/shared/ui/button";
+import { parseSheet } from "./text-sheet";
 
 /** `isOpen` follows docs/DOMAIN-SHARED.md, section 5.3, item 5; the API checks it again. */
 export function Solution({
   exerciseId,
   isOpen,
+  isText = false,
 }: {
   exerciseId: string;
+  /** A sheet with answers in braces, not code. */
+  isText?: boolean;
   isOpen: boolean;
 }) {
   const t = useTranslations("exercise");
@@ -55,6 +59,20 @@ export function Solution({
       </h4>
       {solution.isPending ? (
         <div className="bg-muted h-16 animate-pulse rounded" aria-hidden />
+      ) : isText ? (
+        <div className="space-y-1 text-base leading-7">
+          {parseSheet(solution.data.solution).map((parts, line) => (
+            <p key={line}>
+              {parts.map((part, index) =>
+                part.type === "blank" ? (
+                  <strong key={index}>{part.value}</strong>
+                ) : part.type === "text" ? (
+                  <span key={index}>{part.text}</span>
+                ) : null,
+              )}
+            </p>
+          ))}
+        </div>
       ) : (
         <pre
           tabIndex={0}

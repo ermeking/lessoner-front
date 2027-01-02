@@ -50,7 +50,7 @@ export function ExerciseCodeFields({
             // The language of the editor is set once, when it is created.
             key={runtime}
             language={
-              runtime === "SQL" && name === "tests"
+              (runtime === "SQL" || runtime === "TEXT") && name === "tests"
                 ? "js"
                 : EDITOR_LANGUAGE[runtime]
             }

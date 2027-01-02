@@ -2,6 +2,7 @@ import { toJsxRuntime, type Components } from "hast-util-to-jsx-runtime";
 import Image from "next/image";
 import type { ReactElement } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { Say } from "@/features/speech/say";
 import { Callout } from "./components/callout";
 import { CopyButton } from "./components/copy-button";
 import { Heading } from "./components/heading";
@@ -21,6 +22,10 @@ const components: Partial<Components> = {
       return <Callout type={type as CalloutType}>{children}</Callout>;
     }
     return <aside {...props}>{children}</aside>;
+  },
+  span: ({ children, ...props }: ElementProps<"span">) => {
+    const phrase = (props as WithData<typeof props, "data-say">)["data-say"];
+    return phrase ? <Say phrase={phrase}>{children}</Say> : <span {...props}>{children}</span>;
   },
   pre: ({ children, ...props }: ElementProps<"pre">) => {
     const { "data-code": code = "", ...preProps } = props as WithData<typeof props, "data-code">;

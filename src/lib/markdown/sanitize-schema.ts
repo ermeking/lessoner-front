@@ -12,6 +12,7 @@ export const sanitizeSchema: SanitizeSchema = {
   attributes: {
     ...defaultSchema.attributes,
     aside: [["dataCallout", ...CALLOUT_TYPES]],
+    span: ["dataSay"],
   },
   protocols: {
     ...defaultSchema.protocols,

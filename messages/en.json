@@ -162,6 +162,8 @@
       "toThrow": "Expected the function to throw an error",
       "toBeCloseTo": "Expected about {expected}, received {received}",
       "unknown": "The check failed, received {received}",
+      "wrongAnswer": "Wrong answer",
+      "noAnswer": "No answer",
       "not": {
         "toBe": "Received {received}, but another value is expected",
         "toEqual": "Received {received}, but another value is expected",
@@ -175,7 +177,19 @@
     "solved": "Exercise solved",
     "showSolution": "Show solution",
     "solutionLocked": "Opens after a right solution or all the hints.",
-    "solutionTitle": "Solution"
+    "solutionTitle": "Solution",
+    "sheetLabel": "Exercise “{title}”",
+    "blankLabel": "Answer {number}",
+    "choose": "{number}: choose",
+    "textPassed": "All correct!",
+    "textScore": "Correct answers: {passed} of {total}",
+    "textResetTitle": "Clear the answers?",
+    "textResetText": "Everything you have entered will be deleted."
+  },
+  "speech": {
+    "listen": "Listen",
+    "unavailable": "(audio is not available here)",
+    "unavailableText": "Audio is not available here, so here is the text:"
   },
   "auth": {
     "loginTitle": "Log in",

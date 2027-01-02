@@ -3,6 +3,7 @@ import {
   Code,
   Compass,
   Database,
+  Languages,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -14,6 +15,7 @@ const ICONS: Record<string, LucideIcon> = {
   compass: Compass,
   sparkles: Sparkles,
   database: Database,
+  languages: Languages,
 };
 
 export function TrackIcon({
